@@ -1,61 +1,207 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
-    <title>Diego</title>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Diego Alfonso Rodríguez Aguilera, estudiante de Desarrollo de Aplicaciones Web. Desarrollo web, datos y trabajo en equipo.">
+    <meta name="theme-color" content="#0b1726">
+    <title>Diego Rodríguez Aguilera · Desarrollo web</title>
     <style>
-        body {
-            background-color: #ffa07a;
-            text-align: center;
-            margin: 0; /* Remover márgenes para el cuerpo */
-            font-family: Arial, sans-serif;
-        }
+      :root {
+        color-scheme: dark;
+        --fondo: #0b1726;
+        --panel: #112239;
+        --texto: #f3f7fa;
+        --secundario: #bac9d4;
+        --acento: #6bd8e8;
+        --borde: #294159;
+      }
 
-        h1 {
-            color: #333;
-            margin-top: 20px; /* Añadir margen solo en la parte superior del encabezado */
-        }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--fondo);
+        color: var(--texto);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.65;
+      }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid var(--acento); outline-offset: 4px; }
+      .contenedor { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 
-        button {
-            padding: 10px 20px;
-            border-radius: 5px;
-            border: none;
-            background-color: #4285f4;
-            color: white;
-            cursor: pointer;
-            margin-top: 20px;
-        }
+      .cabecera { border-bottom: 1px solid var(--borde); }
+      .cabecera .contenedor {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .marca { font-size: 1.1rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+      .marca span { color: var(--acento); }
+      nav { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+      nav a { color: var(--secundario); font-size: .94rem; text-decoration: none; }
+      nav a:hover, .enlace:hover { color: var(--acento); }
 
-        .logo {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            width: 100px;
-        }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(82px, 13vw, 154px) 0 clamp(80px, 12vw, 132px);
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: min(40vw, 430px);
+        height: min(40vw, 430px);
+        right: -100px;
+        top: 10%;
+        border: 1px solid var(--borde);
+        border-radius: 50%;
+        box-shadow: 0 0 0 70px rgba(107, 216, 232, .025), 0 0 0 140px rgba(107, 216, 232, .018);
+        pointer-events: none;
+      }
+      .hero .contenedor { position: relative; z-index: 1; }
+      .etiqueta {
+        display: inline-block;
+        color: var(--acento);
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 880px; margin: 20px 0 28px; font-size: clamp(3rem, 8vw, 6.4rem); line-height: 1.06; letter-spacing: -.065em; }
+      h1 span { color: var(--acento); }
+      .intro { max-width: 675px; color: var(--secundario); font-size: clamp(1.13rem, 2vw, 1.35rem); }
+      .acciones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+      .boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 10px 20px;
+        border: 1px solid var(--acento);
+        border-radius: 8px;
+        background: var(--acento);
+        color: #0b1726;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .boton:hover { background: #9ce8f1; }
+      .boton.secundario { background: transparent; color: var(--texto); border-color: var(--borde); }
+      .boton.secundario:hover { border-color: var(--acento); color: var(--acento); }
 
-        /* Estilo ajustado para el iframe del PDF para que sea más grande */
-        .pdf-viewer {
-            width: 100%; /* Usar todo el ancho disponible */
-            height: 90vh; /* Usar 90% de la altura de la ventana del navegador */
-            border: none; /* Opcional: remover el borde del iframe */
-        }
+      section.bloque { padding: 82px 0; border-top: 1px solid var(--borde); }
+      .dos-columnas { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: 44px; }
+      h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.2; letter-spacing: -.04em; }
+      .contenido { max-width: 720px; color: var(--secundario); font-size: 1.05rem; }
+      .contenido p { margin-bottom: 18px; }
+      .contenido p:last-child { margin-bottom: 0; }
+      .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .tarjeta { padding: 26px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel); }
+      .numero { display: block; color: var(--acento); font-size: .85rem; font-weight: 700; margin-bottom: 38px; }
+      h3 { margin-bottom: 10px; font-size: 1.2rem; line-height: 1.25; }
+      .tarjeta p { margin-bottom: 0; color: var(--secundario); font-size: .96rem; }
+      .lista { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+      .lista li { padding: 6px 12px; border: 1px solid var(--borde); border-radius: 100px; color: var(--secundario); font-size: .91rem; }
+      .contacto { background: #0e1e31; }
+      .contacto h2 { max-width: 620px; }
+      .contacto p { max-width: 590px; color: var(--secundario); }
+      .pie { border-top: 1px solid var(--borde); padding: 26px 0; color: var(--secundario); font-size: .88rem; }
+      .pie .contenedor { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .enlace { text-underline-offset: 4px; }
+
+      @media (max-width: 760px) {
+        .cabecera .contenedor { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; gap: 8px; }
+        .hero::after { opacity: .35; right: -140px; }
+        .dos-columnas, .tarjetas { grid-template-columns: 1fr; }
+        .dos-columnas { gap: 12px; }
+        section.bloque { padding: 62px 0; }
+        .numero { margin-bottom: 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
-    <script>
-        function cambiarColorFondo() {
-            var tonosNaranja = ["#FFD700", "#FFA500", "#FF8C00", "#FF6347"];
-            var nuevoColor = tonosNaranja[Math.floor(Math.random() * tonosNaranja.length)];
-            document.body.style.backgroundColor = nuevoColor;
-        }
-    </script>
-</head>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="#inicio" aria-label="Diego Rodríguez, ir al inicio">diego<span>.</span></a>
+        <nav aria-label="Navegación principal">
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#lo-que-hago">Lo que hago</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
 
-<body>
-    <img class="logo" src="logo.jpg" alt="Logo">
+    <main id="inicio">
+      <div class="hero">
+        <div class="contenedor">
+          <span class="etiqueta">Desarrollo de aplicaciones web · Murcia</span>
+          <h1>Hola, soy Diego<span>.</span></h1>
+          <p class="intro">Estudio segundo de DAW y me gusta crear páginas claras, útiles y fáciles de usar. Aquí puedes conocer un poco mejor cómo trabajo y lo que estoy aprendiendo.</p>
+          <div class="acciones">
+            <a class="boton" href="https://github.com/zinckmurcia">Ver mi GitHub</a>
+            <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Mi LinkedIn</a>
+            <a class="boton secundario" href="Diego_Rodriguez_CV.pdf">Ver currículo (PDF)</a>
+          </div>
+        </div>
+      </div>
 
-    <h1>Diego A Rodriguez</h1>
-    <iframe src="20250308_diego_a_rodriguez_ats.pdf" class="pdf-viewer"></iframe>
+      <section class="bloque" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+        <div class="contenedor dos-columnas">
+          <h2 id="titulo-sobre-mi">Sobre mí</h2>
+          <div class="contenido">
+            <p>Estoy cursando Desarrollo de Aplicaciones Web en el IES José Planes. Antes hice formación en programación de sistemas, desarrollo web y sistemas microinformáticos.</p>
+            <p>Vengo de trabajar con personas, organizar equipos y resolver problemas del día a día. Esa experiencia me ayuda a escuchar, ordenar el trabajo y colaborar con otros. Ahora quiero llevarla al desarrollo web y seguir aprendiendo con proyectos reales.</p>
+          </div>
+        </div>
+      </section>
 
-    <button onclick="cambiarColorFondo()">Cambiar Color de Fondo</button>
-</body>
+      <section class="bloque" id="lo-que-hago" aria-labelledby="titulo-lo-que-hago">
+        <div class="contenedor">
+          <h2 id="titulo-lo-que-hago">Lo que estoy trabajando</h2>
+          <div class="tarjetas">
+            <article class="tarjeta">
+              <span class="numero">01</span>
+              <h3>Desarrollo web</h3>
+              <p>Practico con HTML, CSS, JavaScript y PHP para construir páginas y aplicaciones fáciles de entender.</p>
+            </article>
+            <article class="tarjeta">
+              <span class="numero">02</span>
+              <h3>Datos y herramientas</h3>
+              <p>Trabajo con SQL y Python, y utilizo Git para organizar los cambios en el código.</p>
+            </article>
+            <article class="tarjeta">
+              <span class="numero">03</span>
+              <h3>Trabajo en equipo</h3>
+              <p>He coordinado equipos en otros sectores. Me gusta escuchar, compartir ideas y sacar el trabajo adelante entre todos.</p>
+            </article>
+          </div>
+          <ul class="lista" aria-label="Tecnologías que estoy aprendiendo">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>Python</li><li>Git</li>
+          </ul>
+        </div>
+      </section>
 
+      <section class="bloque contacto" id="contacto" aria-labelledby="titulo-contacto">
+        <div class="contenedor">
+          <h2 id="titulo-contacto">¿Hablamos?</h2>
+          <p>Si quieres saber más sobre mi perfil o mi formación, puedes escribirme por LinkedIn. También puedes ver mi currículo y mis repositorios de GitHub.</p>
+          <div class="acciones">
+            <a class="boton" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Contactar por LinkedIn</a>
+            <a class="boton secundario" href="https://github.com/zinckmurcia?tab=repositories">Ver repositorios</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <span>Diego Alfonso Rodríguez Aguilera · Murcia</span>
+        <a class="enlace" href="#inicio">Volver arriba ↑</a>
+      </div>
+    </footer>
+  </body>
 </html>
