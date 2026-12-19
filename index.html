@@ -105,6 +105,14 @@
       .tarjeta p { margin-bottom: 0; color: var(--secundario); font-size: .96rem; }
       .lista { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
       .lista li { padding: 6px 12px; border: 1px solid var(--borde); border-radius: 100px; color: var(--secundario); font-size: .91rem; }
+      .repos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+      .repo { padding: 20px 22px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel); min-width: 0; }
+      .repo h3 { overflow-wrap: anywhere; }
+      .repo p { color: var(--secundario); margin-bottom: 14px; }
+      .repo-enlaces { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+      .repo-enlaces a { color: var(--acento); font-weight: 700; text-underline-offset: 4px; }
+      .repo-subtitulo { margin-top: 42px; }
+      .repo-nota { color: var(--secundario); max-width: 740px; }
       .contacto { background: #0e1e31; }
       .contacto h2 { max-width: 620px; }
       .contacto p { max-width: 590px; color: var(--secundario); }
@@ -115,7 +123,7 @@
       @media (max-width: 760px) {
         .cabecera .contenedor { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; gap: 8px; }
         .hero::after { opacity: .35; right: -140px; }
-        .dos-columnas, .tarjetas { grid-template-columns: 1fr; }
+        .dos-columnas, .tarjetas, .repos-grid { grid-template-columns: 1fr; }
         .dos-columnas { gap: 12px; }
         section.bloque { padding: 62px 0; }
         .numero { margin-bottom: 18px; }
@@ -131,6 +139,7 @@
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#lo-que-hago">Lo que hago</a>
           <a href="#apuntes">Apuntes</a>
+          <a href="#repositorios">Repositorios</a>
           <a href="#contacto">Contacto</a>
         </nav>
       </div>
@@ -191,8 +200,77 @@
         <div class="contenedor dos-columnas">
           <h2 id="titulo-apuntes">Apuntes y ejercicios</h2>
           <div class="contenido">
-            <p>Estoy ordenando lo que he trabajado en DAW para poder consultarlo por asignatura. Ya hay temas de Bases de Datos, ejercicios de Lenguajes de Marcas y Sistemas Informáticos, resúmenes de Sostenibilidad y un trabajo de Despliegue.</p>
-            <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver el repositorio completo</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Bases-de-Datos">Bases de Datos</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Lenguajes-de-Marcas">Lenguajes de Marcas</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Sistemas-Informaticos">Sistemas Informáticos</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Sostenibilidad">Sostenibilidad</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Despliegue-de-Aplicaciones-Web">Despliegue</a></p>
+            <p>He ordenado mis apuntes y ejercicios de primero y segundo de DAW por asignatura. Hay código, entregas, resúmenes para examen y guías que he preparado para estudiar.</p>
+            <p>Cada asignatura tiene su propia página con los archivos disponibles. Los materiales de clase que no puedo redistribuir aparecen señalados en el inventario del repositorio.</p>
+            <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver todas las asignaturas</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip">Descargar los apuntes (ZIP)</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloque" id="repositorios" aria-labelledby="titulo-repositorios">
+        <div class="contenedor">
+          <h2 id="titulo-repositorios">Mis repositorios</h2>
+          <p class="repo-nota">Puedes ver el contenido en GitHub o descargar una copia en ZIP. Los apuntes incluyen archivos para estudiar; algunos repositorios son ejercicios y pruebas.</p>
+          <div class="repos-grid">
+            <article class="repo">
+              <h3>apuntes-daw</h3>
+              <p>Apuntes y ejercicios de DAW, organizados por asignatura.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/apuntes-daw">Ver repositorio</a><a href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip" aria-label="Descargar apuntes-daw en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>zinckmurcia.github.io</h3>
+              <p>El código de esta web y mi currículo en PDF.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/zinckmurcia.github.io">Ver repositorio</a><a href="https://github.com/zinckmurcia/zinckmurcia.github.io/archive/refs/heads/main.zip" aria-label="Descargar zinckmurcia.github.io en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>curriculum</h3>
+              <p>Archivos del repositorio de currículo.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/curriculum">Ver repositorio</a><a href="https://github.com/zinckmurcia/curriculum/archive/refs/heads/main.zip" aria-label="Descargar curriculum en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>django_primera</h3>
+              <p>Primeros ejercicios con Django.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/django_primera">Ver repositorio</a><a href="https://github.com/zinckmurcia/django_primera/archive/refs/heads/main.zip" aria-label="Descargar django_primera en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>GranjaDeAnimales</h3>
+              <p>Ejercicio de Entornos de Desarrollo con Java.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/GranjaDeAnimales">Ver repositorio</a><a href="https://github.com/zinckmurcia/GranjaDeAnimales/archive/refs/heads/master.zip" aria-label="Descargar GranjaDeAnimales en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>GranjaDeAnimales2</h3>
+              <p>Versión de la granja creada con NetBeans.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/GranjaDeAnimales2">Ver repositorio</a><a href="https://github.com/zinckmurcia/GranjaDeAnimales2/archive/refs/heads/master.zip" aria-label="Descargar GranjaDeAnimales2 en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>zinckmurcia</h3>
+              <p>Archivos del perfil de GitHub.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/zinckmurcia">Ver repositorio</a><a href="https://github.com/zinckmurcia/zinckmurcia/archive/refs/heads/main.zip" aria-label="Descargar zinckmurcia en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>mirepositorio</h3>
+              <p>Repositorio de pruebas.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/mirepositorio">Ver repositorio</a><a href="https://github.com/zinckmurcia/mirepositorio/archive/refs/heads/main.zip" aria-label="Descargar mirepositorio en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>tienda</h3>
+              <p>Pruebas del proyecto Tienda.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/tienda">Ver repositorio</a><a href="https://github.com/zinckmurcia/tienda/archive/refs/heads/main.zip" aria-label="Descargar tienda en ZIP">Descargar ZIP</a></div>
+            </article>
+          </div>
+          <h3 class="repo-subtitulo">Proyectos de otros autores que tengo en mi GitHub</h3>
+          <p class="repo-nota">Estos dos repositorios son copias (forks) para aprender. El trabajo original pertenece a sus autores.</p>
+          <div class="repos-grid">
+            <article class="repo">
+              <h3>30-Days-Of-Python</h3>
+              <p>Copia de un proyecto de aprendizaje de Python de otro autor.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/30-Days-Of-Python">Ver repositorio</a><a href="https://github.com/zinckmurcia/30-Days-Of-Python/archive/refs/heads/master.zip" aria-label="Descargar 30-Days-Of-Python en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>gymfitness</h3>
+              <p>Copia de un tema de WordPress de otro autor.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/gymfitness">Ver repositorio</a><a href="https://github.com/zinckmurcia/gymfitness/archive/refs/heads/master.zip" aria-label="Descargar gymfitness en ZIP">Descargar ZIP</a></div>
+            </article>
           </div>
         </div>
       </section>
