@@ -4,151 +4,123 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Diego Alfonso Rodríguez Aguilera, estudiante de Desarrollo de Aplicaciones Web. Desarrollo web, datos y trabajo en equipo.">
-    <meta name="theme-color" content="#0b1726">
+    <meta name="theme-color" content="#f4f0e7">
+    <link rel="icon" href="assets/zinck-emblema.webp" type="image/webp">
     <title>Diego Rodríguez Aguilera · Desarrollo web</title>
     <style>
-      :root {
-        color-scheme: dark;
-        --fondo: #0b1726;
-        --panel: #112239;
-        --texto: #f3f7fa;
-        --secundario: #bac9d4;
-        --acento: #6bd8e8;
-        --borde: #294159;
-      }
+:root{
+  color-scheme:light;
+  --fondo:#f4f0e7;--panel:#fffdf8;--texto:#303a3b;--secundario:#586365;
+  --acento:#a85134;--acento-hover:#843c25;--borde:#d6d1c6;--suave:#e8e2d7;
+  --sombra:0 12px 36px rgba(49,58,58,.07)
+}
+html[data-tema="oscuro"]{
+  color-scheme:dark;--fondo:#202b2c;--panel:#2b3738;--texto:#f3efe7;--secundario:#c2cbc7;
+  --acento:#e49a74;--acento-hover:#f6b692;--borde:#4a5958;--suave:#354243;
+  --sombra:0 14px 40px rgba(0,0,0,.12)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+a{color:inherit}button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:4px}
+.contenedor{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.solo-lectores{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.progreso{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:30;background:var(--acento);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.cabecera{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--borde);transition:background .3s}
+.cabecera .contenedor{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.marca{display:inline-flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.marca img{width:43px;height:43px;object-fit:cover;border-radius:6px;border:1px solid var(--borde)}
+.marca span{color:var(--acento)}
+.nav-area{display:flex;align-items:center;gap:22px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+nav a{font-size:.92rem;text-decoration:none;color:var(--secundario);transition:color .2s}
+nav a:hover,nav a[aria-current="location"],.enlace:hover{color:var(--acento)}
+.tema-boton{border:1px solid var(--borde);border-radius:100px;background:var(--panel);color:var(--texto);padding:7px 12px;cursor:pointer;white-space:nowrap}
+.tema-boton:hover{border-color:var(--acento)}
+.hero{padding:clamp(72px,10vw,128px) 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.9fr);align-items:center;gap:clamp(24px,6vw,80px)}
+.hero-copy{min-width:0}.hero-visual{margin:0;padding:16px;background:#f4f0e7;border:1px solid #d6d1c6;border-radius:16px;box-shadow:var(--sombra);transform:rotate(-2deg);transition:transform .35s ease,box-shadow .35s}
+.hero-visual:hover{transform:rotate(0) translateY(-5px);box-shadow:0 18px 45px rgba(49,58,58,.14)}
+.hero-visual img{display:block;width:100%;height:auto}
+.hero-visual figcaption{color:#586365;font-size:.81rem;text-align:center;letter-spacing:.08em;text-transform:uppercase}
+.etiqueta{display:inline-block;color:var(--acento);font-size:.79rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{margin:18px 0 24px;font-size:clamp(3rem,7vw,5.7rem);line-height:1.04;letter-spacing:-.065em}
+h1 span{color:var(--acento)}
+.intro{max-width:680px;color:var(--secundario);font-size:clamp(1.09rem,2vw,1.27rem)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:1px solid var(--acento);border-radius:8px;background:var(--acento);color:#fff;font-weight:700;text-decoration:none;transition:background .2s,transform .2s,border-color .2s}
+.boton:hover{background:var(--acento-hover);border-color:var(--acento-hover);transform:translateY(-3px)}
+html[data-tema="oscuro"] .boton:not(.secundario),html[data-tema="oscuro"] .filtro[aria-pressed="true"],html[data-tema="oscuro"] .filtro:hover{color:#202b2c}
+.boton.secundario{background:transparent;color:var(--texto);border-color:var(--borde)}
+.boton.secundario:hover{border-color:var(--acento);color:var(--acento)}
+section.bloque{padding:82px 0;border-top:1px solid var(--borde)}
+.dos-columnas{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:44px}
+h2{font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.2;letter-spacing:-.04em}
+.contenido{max-width:720px;color:var(--secundario);font-size:1.05rem}
+.contenido p{margin-bottom:18px}.contenido p:last-child{margin-bottom:0}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tarjeta,.repo{border:1px solid var(--borde);border-radius:12px;background:var(--panel);transition:transform .25s,border-color .25s,box-shadow .25s}
+.tarjeta{padding:26px}
+.tarjeta:hover,.repo:hover{transform:translateY(-5px);border-color:var(--acento);box-shadow:var(--sombra)}
+.numero{display:block;color:var(--acento);font-size:.85rem;font-weight:700;margin-bottom:38px}
+h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
+.tarjeta p{margin-bottom:0;color:var(--secundario);font-size:.96rem}
+.lista{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.lista li{padding:6px 12px;border:1px solid var(--borde);border-radius:100px;color:var(--secundario);font-size:.91rem}
+.repos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.repo{padding:20px 22px;min-width:0}
+.repo h3{overflow-wrap:anywhere}
+.repo p{color:var(--secundario);margin-bottom:14px}
+.repo-enlaces{display:flex;flex-wrap:wrap;gap:8px 18px}
+.repo-enlaces a{color:var(--acento);font-weight:700;text-underline-offset:4px}
+.repo-subtitulo{margin-top:42px}
+.repo-nota{color:var(--secundario);max-width:740px}
+.repo-controles{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:28px 0}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtro{border:1px solid var(--borde);border-radius:100px;padding:8px 15px;background:var(--panel);color:var(--texto);cursor:pointer}
+.filtro:hover,.filtro[aria-pressed="true"]{border-color:var(--acento);background:var(--acento);color:#fff}
+.buscar{min-width:min(100%,250px);padding:9px 14px;border:1px solid var(--borde);border-radius:8px;background:var(--panel);color:var(--texto)}
+.buscar::placeholder{color:var(--secundario)}
+.resultados{color:var(--secundario);font-size:.92rem;margin:10px 0 0}
+.sin-resultados{padding:24px;border:1px dashed var(--borde);border-radius:10px;color:var(--secundario)}
+[hidden]{display:none!important}
+.contacto{background:var(--suave)}
+.contacto h2{max-width:620px}.contacto p{max-width:590px;color:var(--secundario)}
+.pie{border-top:1px solid var(--borde);padding:26px 0;color:var(--secundario);font-size:.88rem}
+.pie .contenedor{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.enlace{text-underline-offset:4px}
+.subir{position:fixed;right:22px;bottom:22px;z-index:19;width:48px;height:48px;border:1px solid var(--borde);border-radius:50%;background:var(--panel);color:var(--acento);font-size:1.3rem;cursor:pointer;box-shadow:var(--sombra);transition:transform .2s}
+.subir:hover{transform:translateY(-4px)}
+.js .revelar{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.js .revelar.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{width:min(100%,480px)}.cabecera .contenedor{align-items:flex-start;flex-direction:column;padding:12px 0;gap:8px}.nav-area{width:100%;justify-content:space-between;gap:12px}}
+@media(max-width:760px){.dos-columnas,.tarjetas,.repos-grid{grid-template-columns:1fr}.dos-columnas{gap:12px}section.bloque{padding:62px 0}.numero{margin-bottom:18px}}
+@media(max-width:520px){html{scroll-padding-top:145px}.contenedor{width:min(100% - 32px,1120px)}.hero{padding:62px 0}.hero-visual{transform:none}nav{gap:5px 13px}.nav-area{align-items:flex-start}.tema-boton{font-size:.84rem;padding:5px 8px}.repo-controles{align-items:stretch}.buscar{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .revelar{opacity:1;transform:none}}
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--fondo);
-        color: var(--texto);
-        font-family: Arial, Helvetica, sans-serif;
-        line-height: 1.65;
-      }
-      a { color: inherit; }
-      a:focus-visible { outline: 3px solid var(--acento); outline-offset: 4px; }
-      .contenedor { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-
-      .cabecera { border-bottom: 1px solid var(--borde); }
-      .cabecera .contenedor {
-        min-height: 76px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-      }
-      .marca { font-size: 1.1rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
-      .marca span { color: var(--acento); }
-      nav { display: flex; flex-wrap: wrap; gap: 12px 26px; }
-      nav a { color: var(--secundario); font-size: .94rem; text-decoration: none; }
-      nav a:hover, .enlace:hover { color: var(--acento); }
-
-      .hero {
-        position: relative;
-        overflow: hidden;
-        padding: clamp(82px, 13vw, 154px) 0 clamp(80px, 12vw, 132px);
-      }
-      .hero::after {
-        content: "";
-        position: absolute;
-        width: min(40vw, 430px);
-        height: min(40vw, 430px);
-        right: -100px;
-        top: 10%;
-        border: 1px solid var(--borde);
-        border-radius: 50%;
-        box-shadow: 0 0 0 70px rgba(107, 216, 232, .025), 0 0 0 140px rgba(107, 216, 232, .018);
-        pointer-events: none;
-      }
-      .hero .contenedor { position: relative; z-index: 1; }
-      .etiqueta {
-        display: inline-block;
-        color: var(--acento);
-        font-size: .78rem;
-        font-weight: 700;
-        letter-spacing: .16em;
-        text-transform: uppercase;
-      }
-      h1, h2, h3, p { margin-top: 0; }
-      h1 { max-width: 880px; margin: 20px 0 28px; font-size: clamp(3rem, 8vw, 6.4rem); line-height: 1.06; letter-spacing: -.065em; }
-      h1 span { color: var(--acento); }
-      .intro { max-width: 675px; color: var(--secundario); font-size: clamp(1.13rem, 2vw, 1.35rem); }
-      .acciones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-      .boton {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 48px;
-        padding: 10px 20px;
-        border: 1px solid var(--acento);
-        border-radius: 8px;
-        background: var(--acento);
-        color: #0b1726;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      .boton:hover { background: #9ce8f1; }
-      .boton.secundario { background: transparent; color: var(--texto); border-color: var(--borde); }
-      .boton.secundario:hover { border-color: var(--acento); color: var(--acento); }
-
-      section.bloque { padding: 82px 0; border-top: 1px solid var(--borde); }
-      .dos-columnas { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: 44px; }
-      h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.2; letter-spacing: -.04em; }
-      .contenido { max-width: 720px; color: var(--secundario); font-size: 1.05rem; }
-      .contenido p { margin-bottom: 18px; }
-      .contenido p:last-child { margin-bottom: 0; }
-      .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .tarjeta { padding: 26px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel); }
-      .numero { display: block; color: var(--acento); font-size: .85rem; font-weight: 700; margin-bottom: 38px; }
-      h3 { margin-bottom: 10px; font-size: 1.2rem; line-height: 1.25; }
-      .tarjeta p { margin-bottom: 0; color: var(--secundario); font-size: .96rem; }
-      .lista { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
-      .lista li { padding: 6px 12px; border: 1px solid var(--borde); border-radius: 100px; color: var(--secundario); font-size: .91rem; }
-      .repos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
-      .repo { padding: 20px 22px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel); min-width: 0; }
-      .repo h3 { overflow-wrap: anywhere; }
-      .repo p { color: var(--secundario); margin-bottom: 14px; }
-      .repo-enlaces { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-      .repo-enlaces a { color: var(--acento); font-weight: 700; text-underline-offset: 4px; }
-      .repo-subtitulo { margin-top: 42px; }
-      .repo-nota { color: var(--secundario); max-width: 740px; }
-      .contacto { background: #0e1e31; }
-      .contacto h2 { max-width: 620px; }
-      .contacto p { max-width: 590px; color: var(--secundario); }
-      .pie { border-top: 1px solid var(--borde); padding: 26px 0; color: var(--secundario); font-size: .88rem; }
-      .pie .contenedor { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-      .enlace { text-underline-offset: 4px; }
-
-      @media (max-width: 760px) {
-        .cabecera .contenedor { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; gap: 8px; }
-        .hero::after { opacity: .35; right: -140px; }
-        .dos-columnas, .tarjetas, .repos-grid { grid-template-columns: 1fr; }
-        .dos-columnas { gap: 12px; }
-        section.bloque { padding: 62px 0; }
-        .numero { margin-bottom: 18px; }
-      }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
+    <div class="progreso" aria-hidden="true"></div>
     <header class="cabecera">
       <div class="contenedor">
-        <a class="marca" href="#inicio" aria-label="Diego Rodríguez, ir al inicio">diego<span>.</span></a>
-        <nav aria-label="Navegación principal">
+        <a class="marca" href="#inicio" aria-label="Zinck Murcia, ir al inicio"><img src="assets/zinck-emblema.webp" width="43" height="43" alt=""><span>zinckmurcia</span></a>
+        <div class="nav-area"><nav aria-label="Navegación principal">
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#lo-que-hago">Lo que hago</a>
           <a href="#apuntes">Apuntes</a>
           <a href="#repositorios">Repositorios</a>
           <a href="#contacto">Contacto</a>
-        </nav>
+        </nav><button class="tema-boton" type="button" id="tema-boton" aria-label="Cambiar al tema oscuro">☾ Tema</button></div>
       </div>
     </header>
 
     <main id="inicio">
       <div class="hero">
-        <div class="contenedor">
-          <span class="etiqueta">Desarrollo de aplicaciones web · Murcia</span>
+        <div class="contenedor hero-grid">
+          <div class="hero-copy"><span class="etiqueta">Desarrollo de aplicaciones web · Murcia</span>
           <h1>Hola, soy Diego<span>.</span></h1>
           <p class="intro">Estudio segundo de DAW y me gusta crear páginas claras, útiles y fáciles de usar. Aquí puedes conocer un poco mejor cómo trabajo y lo que estoy aprendiendo.</p>
           <div class="acciones">
@@ -156,7 +128,8 @@
             <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Mi LinkedIn</a>
             <a class="boton secundario" href="Diego_Rodriguez_CV.pdf">Ver currículo (PDF)</a>
             <a class="boton secundario" href="https://github.com/zinckmurcia/apuntes-daw">Ver apuntes de DAW</a>
-          </div>
+          </div></div>
+          <figure class="hero-visual"><img src="assets/zinck-logo.webp" width="900" height="454" alt="Logotipo ZINCK Murcia en zinc gris y terracota"><figcaption>Zn · pensar, crear, compartir</figcaption></figure>
         </div>
       </div>
 
@@ -211,7 +184,8 @@
         <div class="contenedor">
           <h2 id="titulo-repositorios">Mis repositorios</h2>
           <p class="repo-nota">Puedes ver el contenido en GitHub o descargar una copia en ZIP. Los apuntes incluyen archivos para estudiar; algunos repositorios son ejercicios y pruebas.</p>
-          <div class="repos-grid">
+          <div class="repo-controles" id="repo-controles"><div class="filtros" role="group" aria-label="Filtrar repositorios"><button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" class="filtro" data-filtro="propios" aria-pressed="false">Mis repositorios</button><button type="button" class="filtro" data-filtro="otros" aria-pressed="false">De otros autores</button></div><label class="solo-lectores" for="buscar-repos">Buscar repositorios</label><input id="buscar-repos" class="buscar" type="search" placeholder="Buscar repositorios…" autocomplete="off"></div><p class="resultados" id="resultado-repos" role="status" aria-live="polite"></p><p id="sin-resultados" class="sin-resultados" hidden>No hay repositorios que coincidan. Prueba otra búsqueda.</p>
+          <div class="repo-seccion" data-grupo="propios"><div class="repos-grid">
             <article class="repo">
               <h3>apuntes-daw</h3>
               <p>Apuntes y ejercicios de DAW, organizados por asignatura.</p>
@@ -258,7 +232,7 @@
               <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/tienda">Ver repositorio</a><a href="https://github.com/zinckmurcia/tienda/archive/refs/heads/main.zip" aria-label="Descargar tienda en ZIP">Descargar ZIP</a></div>
             </article>
           </div>
-          <h3 class="repo-subtitulo">Proyectos de otros autores que tengo en mi GitHub</h3>
+          </div><div class="repo-seccion" data-grupo="otros"><h3 class="repo-subtitulo">Proyectos de otros autores que tengo en mi GitHub</h3>
           <p class="repo-nota">Estos dos repositorios son copias (forks) para aprender. El trabajo original pertenece a sus autores.</p>
           <div class="repos-grid">
             <article class="repo">
@@ -272,7 +246,7 @@
               <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/gymfitness">Ver repositorio</a><a href="https://github.com/zinckmurcia/gymfitness/archive/refs/heads/master.zip" aria-label="Descargar gymfitness en ZIP">Descargar ZIP</a></div>
             </article>
           </div>
-          <h3 class="repo-subtitulo">Repositorios vacíos</h3>
+          </div><h3 class="repo-subtitulo">Repositorios vacíos</h3>
           <p class="repo-nota">Todavía no tienen archivos para descargar: <a class="enlace" href="https://github.com/zinckmurcia/proyecto101">proyecto101</a> y <a class="enlace" href="https://github.com/zinckmurcia/curso_web">curso_web</a>.</p>
         </div>
       </section>
@@ -289,11 +263,102 @@
       </section>
     </main>
 
+    <button class="subir" type="button" id="subir" aria-label="Volver arriba" hidden>↑</button>
     <footer class="pie">
       <div class="contenedor">
         <span>Diego Alfonso Rodríguez Aguilera · Murcia</span>
         <a class="enlace" href="#inicio">Volver arriba ↑</a>
       </div>
     </footer>
+    <script>
+      (() => {
+        document.documentElement.classList.add('js');
+        const root = document.documentElement;
+        const temaBoton = document.getElementById('tema-boton');
+        try { if (localStorage.getItem('zinck-tema') === 'oscuro') root.dataset.tema = 'oscuro'; } catch (_) {}
+        function actualizarBotonTema() {
+          const oscuro = root.dataset.tema === 'oscuro';
+          temaBoton.textContent = oscuro ? '☀ Tema' : '☾ Tema';
+          temaBoton.setAttribute('aria-label', oscuro ? 'Cambiar al tema claro' : 'Cambiar al tema oscuro');
+        }
+        actualizarBotonTema();
+        temaBoton.addEventListener('click', () => {
+          root.dataset.tema = root.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+          try { localStorage.setItem('zinck-tema', root.dataset.tema); } catch (_) {}
+          actualizarBotonTema();
+        });
+
+        const grupos = [...document.querySelectorAll('.repo-seccion')];
+        const botones = [...document.querySelectorAll('.filtro')];
+        const busqueda = document.getElementById('buscar-repos');
+        const estado = document.getElementById('resultado-repos');
+        const vacio = document.getElementById('sin-resultados');
+        let filtro = 'todos';
+        function actualizarRepositorios() {
+          const termino = busqueda.value.trim().toLocaleLowerCase('es');
+          let visibles = 0;
+          for (const grupo of grupos) {
+            let visiblesGrupo = 0;
+            for (const tarjeta of grupo.querySelectorAll('.repo')) {
+              const coincide = (filtro === 'todos' || filtro === grupo.dataset.grupo) &&
+                tarjeta.textContent.toLocaleLowerCase('es').includes(termino);
+              tarjeta.hidden = !coincide;
+              if (coincide) { visibles++; visiblesGrupo++; }
+            }
+            grupo.hidden = visiblesGrupo === 0;
+          }
+          vacio.hidden = visibles !== 0;
+          estado.textContent = visibles + (visibles === 1 ? ' repositorio encontrado' : ' repositorios encontrados');
+        }
+        botones.forEach(boton => boton.addEventListener('click', () => {
+          filtro = boton.dataset.filtro;
+          botones.forEach(b => b.setAttribute('aria-pressed', String(b === boton)));
+          actualizarRepositorios();
+        }));
+        busqueda.addEventListener('input', actualizarRepositorios);
+        actualizarRepositorios();
+
+        const progreso = document.querySelector('.progreso');
+        const subir = document.getElementById('subir');
+        let pendiente = false;
+        function actualizarScroll() {
+          const total = document.documentElement.scrollHeight - innerHeight;
+          progreso.style.transform = 'scaleX(' + (total > 0 ? Math.min(1, scrollY / total) : 0) + ')';
+          subir.hidden = scrollY < 600;
+          pendiente = false;
+        }
+        addEventListener('scroll', () => {
+          if (!pendiente) { requestAnimationFrame(actualizarScroll); pendiente = true; }
+        }, {passive:true});
+        addEventListener('resize', actualizarScroll);
+        actualizarScroll();
+        subir.addEventListener('click', () => scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+
+        if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const observador = new IntersectionObserver(entradas => entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+              entrada.target.classList.add('visible');
+              observador.unobserve(entrada.target);
+            }
+          }), {threshold:.08});
+          document.querySelectorAll('.bloque .contenedor, .hero-copy, .hero-visual').forEach(elemento => {
+            elemento.classList.add('revelar');
+            observador.observe(elemento);
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          const enlaces = [...document.querySelectorAll('nav a[href^="#"]')];
+          const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+          const navObservador = new IntersectionObserver(entradas => entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+              enlaces.forEach(a => a.removeAttribute('aria-current'));
+              const enlace = enlaces.find(a => a.getAttribute('href') === '#' + entrada.target.id);
+              if (enlace) enlace.setAttribute('aria-current','location');
+            }
+          }), {rootMargin:'-25% 0px -65% 0px'});
+          secciones.forEach(s => navObservador.observe(s));
+        }
+      })();
+    </script>
   </body>
 </html>
