@@ -246,8 +246,8 @@ h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
               <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/gymfitness">Ver repositorio</a><a href="https://github.com/zinckmurcia/gymfitness/archive/refs/heads/master.zip" aria-label="Descargar gymfitness en ZIP">Descargar ZIP</a></div>
             </article>
           </div>
-          </div><h3 class="repo-subtitulo">Repositorios vacíos</h3>
-          <p class="repo-nota">Todavía no tienen archivos para descargar: <a class="enlace" href="https://github.com/zinckmurcia/proyecto101">proyecto101</a> y <a class="enlace" href="https://github.com/zinckmurcia/curso_web">curso_web</a>.</p>
+          </div><div id="repos-vacios"><h3 class="repo-subtitulo">Repositorios vacíos</h3>
+          <p class="repo-nota">Todavía no tienen archivos para descargar: <a class="enlace" href="https://github.com/zinckmurcia/proyecto101">proyecto101</a> y <a class="enlace" href="https://github.com/zinckmurcia/curso_web">curso_web</a>.</p></div>
         </div>
       </section>
 
@@ -293,6 +293,7 @@ h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
         const busqueda = document.getElementById('buscar-repos');
         const estado = document.getElementById('resultado-repos');
         const vacio = document.getElementById('sin-resultados');
+        const vacios = document.getElementById('repos-vacios');
         let filtro = 'todos';
         function actualizarRepositorios() {
           const termino = busqueda.value.trim().toLocaleLowerCase('es');
@@ -308,6 +309,7 @@ h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
             grupo.hidden = visiblesGrupo === 0;
           }
           vacio.hidden = visibles !== 0;
+          vacios.hidden = filtro === 'otros' || termino.length > 0;
           estado.textContent = visibles + (visibles === 1 ? ' repositorio encontrado' : ' repositorios encontrados');
         }
         botones.forEach(boton => boton.addEventListener('click', () => {
