@@ -97,6 +97,11 @@ h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
 .subir:hover{transform:translateY(-4px)}
 .js .revelar{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .js .revelar.visible{opacity:1;transform:none}
+.js .tarjeta.revelar,.js .repo.revelar{transform:translateY(28px)}
+.js .tarjeta.revelar.visible,.js .repo.revelar.visible{transition-delay:var(--retraso,0ms)}
+.js .tarjeta:nth-child(2),.js .repo:nth-child(2){--retraso:110ms}
+.js .tarjeta:nth-child(3){--retraso:220ms}
+.js .tarjeta.revelar.visible:hover,.js .repo.revelar.visible:hover{transform:translateY(-5px);transition-delay:0ms}
 @media(max-width:1120px){.hero-grid{grid-template-columns:1fr}.hero-visual{width:min(100%,480px)}}
 @media(max-width:900px){.cabecera .contenedor{align-items:flex-start;flex-direction:column;padding:12px 0;gap:8px}.nav-area{width:100%;justify-content:space-between;gap:12px}}
 @media(max-width:760px){.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.dos-columnas,.tarjetas,.repos-grid{grid-template-columns:1fr}.dos-columnas{gap:12px}section.bloque{padding:62px 0}.numero{margin-bottom:18px}}
@@ -346,7 +351,7 @@ h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
               observador.unobserve(entrada.target);
             }
           }), {threshold:.08});
-          document.querySelectorAll('.bloque .contenedor, .hero-copy, .hero-visual').forEach(elemento => {
+          document.querySelectorAll('.bloque .contenedor, .hero-copy, .hero-visual, .tarjeta, .repo').forEach(elemento => {
             elemento.classList.add('revelar');
             observador.observe(elemento);
           });
