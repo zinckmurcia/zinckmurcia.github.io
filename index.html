@@ -128,6 +128,33 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
 @media(max-width:760px){.contenedor{width:calc(100% - 32px)}.hero{padding:68px 0 60px}.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.cinta .contenedor{align-items:flex-start;flex-direction:column;justify-content:center;gap:3px;padding:13px 0}.trabajo{grid-template-columns:40px minmax(0,1fr) 25px;gap:12px;min-height:135px}.trabajo-tipo{display:none}.archivo{grid-template-columns:1fr}.archivo-marca{font-size:7rem}.repos-grid{grid-template-columns:1fr}section.bloque{padding:75px 0}}
 @media(max-width:520px){html{scroll-padding-top:145px}.hero-visual{transform:none}.js .hero-visual.revelar.visible{transform:none}.hero-visual figcaption{font-size:.65rem}h1{font-size:clamp(3.5rem,15vw,5.7rem)}nav{gap:5px 13px}.nav-area{align-items:flex-start}.tema-boton{font-size:.84rem;padding:5px 8px}.repo-controles{align-items:stretch}.buscar{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .revelar{opacity:1;transform:none}}
+
+/* Currículo */
+.cv-entrada{max-width:760px;color:var(--secundario);font-size:1.12rem;margin-bottom:34px}
+.cv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:start}
+.cv-col h3,.cv-cursos h3{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 15px}
+.cv-lista{border-top:1px solid var(--borde)}
+.cv-item{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--borde)}
+.cv-fecha{color:var(--acento);font-size:.87rem;font-weight:700}
+.cv-item h4{font-size:1.07rem;line-height:1.3;margin:0 0 4px;letter-spacing:-.02em}
+.cv-item p{margin:0;color:var(--secundario);font-size:.93rem}
+.cv-item small{display:block;color:var(--secundario);margin-top:5px;font-size:.84rem}
+.cv-cursos{margin-top:55px}
+.cv-cursos>p{color:var(--secundario);max-width:760px}
+.cv-desplegables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 24px}
+.cv-desplegables details{border:1px solid var(--borde);background:var(--panel);border-radius:4px;min-width:0}
+.cv-desplegables summary{cursor:pointer;list-style:none;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.cv-desplegables summary::-webkit-details-marker{display:none}
+.cv-desplegables summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--acento)}
+.cv-desplegables details[open] summary::after{content:"−"}
+.cv-desplegables summary span{color:var(--secundario);font-weight:400;font-size:.83rem;white-space:nowrap}
+.cv-desplegables ul{list-style:none;padding:0 20px 13px;margin:0}
+.cv-desplegables li{border-top:1px solid var(--borde);padding:11px 0}
+.cv-desplegables li strong{display:block;font-size:.94rem;line-height:1.35}
+.cv-desplegables li small{display:block;color:var(--secundario);font-size:.82rem;margin-top:3px}
+.cv-desplegables li a{color:var(--acento);text-underline-offset:3px}
+.cv-pie{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.cv-grid,.cv-desplegables{grid-template-columns:1fr}.cv-item{grid-template-columns:68px minmax(0,1fr);gap:12px}.cv-cursos{margin-top:40px}}
     </style>
   </head>
   <body>
@@ -137,6 +164,7 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
         <a class="marca" href="#inicio" aria-label="Zinck Murcia, ir al inicio"><img src="assets/zinck-emblema.webp" width="43" height="43" alt=""><span>zinckmurcia</span></a>
         <div class="nav-area"><nav aria-label="Navegación principal">
           <a href="#sobre-mi">Sobre mí</a>
+          <a href="#curriculo">Currículo</a>
           <a href="#lo-que-hago">Trabajos</a>
           <a href="#apuntes">Apuntes</a>
           <a href="#repositorios">Repositorios</a>
@@ -179,9 +207,82 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
         </div>
       </section>
 
+
+      <section class="bloque" id="curriculo" aria-labelledby="titulo-curriculo">
+        <div class="contenedor">
+          <span class="kicker">02 / Currículo</span>
+          <h2 id="titulo-curriculo">Lo que he estudiado.</h2>
+          <p class="cv-entrada">Ahora estoy centrado en el desarrollo web. Antes he pasado por programación, sistemas y muchos años de trabajo con personas. Aquí puedes recorrer mi formación y los cursos que he hecho.</p>
+          <div class="cv-grid">
+            <div class="cv-col">
+              <h3>Estudios y formación</h3>
+              <div class="cv-lista">
+                <article class="cv-item"><span class="cv-fecha">2025—27</span><div><h4>Desarrollo de Aplicaciones Web</h4><p>Grado Superior · IES José Planes, Murcia</p><small>En curso; segundo año.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2024—25</span><div><h4>Desarrollo de Aplicaciones con Tecnologías Web</h4><p>IFCD0210 · Defoin · 590 horas</p><small>Programación en cliente y servidor, bases de datos e implantación.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2023—24</span><div><h4>Programación de Sistemas Informáticos</h4><p>IFCT0609 · Ares-Infer · 590 horas</p><small>Python, software y servicios informáticos.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2023</span><div><h4>Sistemas Microinformáticos</h4><p>IFCT0209 · Grupo Método · 600 horas</p><small>Instalación, configuración y mantenimiento de equipos y redes.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2011</span><div><h4>Preparador de Imagen</h4><p>Formato Formación · 550 horas</p><small>Photoshop, Illustrator, InDesign y QuarkXPress.</small></div></article>
+              </div>
+            </div>
+            <div class="cv-col">
+              <h3>Experiencia</h3>
+              <div class="cv-lista">
+                <article class="cv-item"><span class="cv-fecha">2011—23</span><div><h4>Responsable de tienda</h4><p>Juguetería Poly</p><small>Coordinación de equipos, organización y atención al público.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2008—10</span><div><h4>Administración de personal</h4><p>Obras y Sistemas Risueño / Global Risueño</p><small>Gestión administrativa y recursos humanos.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2004—08</span><div><h4>Gestión de cafetería</h4><p>El Bosque Animado</p><small>Organización del negocio y trato con clientes.</small></div></article>
+              </div>
+            </div>
+          </div>
+          <div class="cv-cursos">
+            <h3>Cursos y certificados</h3>
+            <p>He agrupado los cursos por temas para que encuentres rápido lo que te interese. Los que tienen una credencial pública enlazan directamente con ella; el resto se puede consultar en mi LinkedIn.</p>
+            <div class="cv-desplegables">
+              <details><summary>Desarrollo y tecnología <span>7 cursos</span></summary><ul>
+                <li><strong><a href="https://openwebinars.net/certificacion/qPPcXs4K" target="_blank" rel="noopener noreferrer">Administración de Base de Datos SQL ↗</a></strong><small>OpenWebinars · 2026 · Credencial</small></li>
+                <li><strong>Introducción a la inteligencia artificial (IFCT117)</strong><small>Defoin · 2025</small></li>
+                <li><strong><a href="https://skillshop.exceedlms.com/student/award/NQaG9XeUeR6j4bK4iCcdShC3" target="_blank" rel="noopener noreferrer">Introducción al desarrollo web: HTML y CSS (2/2) ↗</a></strong><small>Google · 2025 · Credencial</small></li>
+                <li><strong><a href="https://skillshop.exceedlms.com/student/award/6u53BjUb2S5a5Y6PyznZRGbp" target="_blank" rel="noopener noreferrer">Introducción al desarrollo web: HTML y CSS (1/2) ↗</a></strong><small>Google · 2024 · Credencial</small></li>
+                <li><strong><a href="https://www.coursera.org/account/accomplishments/records/4CE2KLBQ2SY9" target="_blank" rel="noopener noreferrer">Construye un sitio web con WordPress ↗</a></strong><small>Coursera Project Network · 2024 · Credencial</small></li>
+                <li><strong>Programación de dispositivos móviles (IFC083PO, 150 h)</strong><small>Grupo Método · 2019</small></li>
+                <li><strong>Cloud Computing (30 h)</strong><small>Grupo Método · 2015</small></li>
+              </ul></details>
+              <details><summary>Equipos y gestión <span>8 cursos</span></summary><ul>
+                <li><strong>Mando intermedio 4.0 (37 h)</strong><small>Grupo Método · 2022</small></li>
+                <li><strong>Prevención del acoso psicológico laboral (40 h)</strong><small>Grupo Método · 2022</small></li>
+                <li><strong>Atención al cliente y calidad del servicio (25 h)</strong><small>Grupo Método · 2022</small></li>
+                <li><strong>Dirección de equipos y coaching (25 h)</strong><small>Grupo Método · 2022</small></li>
+                <li><strong>Diseño, seguimiento y evaluación de proyectos (40 h)</strong><small>Grupo Método · 2020</small></li>
+                <li><strong>Dirección de personas y desarrollo de talento (40 h)</strong><small>Grupo Método · 2020</small></li>
+                <li><strong>Análisis de problemas y toma de decisiones (30 h)</strong><small>Grupo Método · 2020</small></li>
+                <li><strong>Dirección de equipos y coaching (ADG67PO, 25 h)</strong><small>Grupo Método · 2020</small></li>
+              </ul></details>
+              <details><summary>Comunicación y ventas <span>9 cursos</span></summary><ul>
+                <li><strong>Twitter para el negocio</strong><small>Defoin · 2025</small></li>
+                <li><strong>WhatsApp Business para mejorar la comunicación con los clientes</strong><small>Defoin · 2025</small></li>
+                <li><strong>TikTok para empresas</strong><small>Defoin · 2025</small></li>
+                <li><strong>Gestión de ventas, marketing directo y redes sociales (COMT040PO, 100 h)</strong><small>Grupo Método · 2021</small></li>
+                <li><strong>Marketing de destinos turísticos en internet (50 h)</strong><small>Grupo Método · 2019</small></li>
+                <li><strong>Comercio electrónico (30 h)</strong><small>Grupo Método · 2016</small></li>
+                <li><strong>Personal shopper (20 h)</strong><small>Grupo Método · 2016</small></li>
+                <li><strong>Programa avanzado de marketing y ventas (210 h)</strong><small>Grupo Método · 2014</small></li>
+                <li><strong>Técnicas de ventas (120 h)</strong><small>Grupo Método · 2014</small></li>
+              </ul></details>
+              <details><summary>Herramientas de oficina <span>1 curso</span></summary><ul>
+                <li><strong>Ofimática: aplicaciones informáticas de gestión (ADGG057PO, 50 h)</strong><small>Grupo Método · 2020</small></li>
+              </ul></details>
+            </div>
+            <div class="cv-pie">
+              <a class="boton" href="Diego_Rodriguez_CV.pdf">Ver currículo en PDF</a>
+              <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/details/certifications/">Ver todos los cursos en LinkedIn ↗</a>
+              <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/details/education/">Ver estudios en LinkedIn ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="bloque" id="lo-que-hago" aria-labelledby="titulo-lo-que-hago">
         <div class="contenedor">
-          <span class="kicker">02 / Trabajo seleccionado</span>
+          <span class="kicker">03 / Trabajo seleccionado</span>
           <h2 id="titulo-lo-que-hago">Cosas que ya puedes ver.</h2>
           <div class="trabajos">
             <a class="trabajo" href="https://zinckmurcia.github.io/">
@@ -200,7 +301,7 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
       <section class="bloque" id="apuntes" aria-labelledby="titulo-apuntes">
         <div class="contenedor archivo">
           <div class="archivo-marca" aria-hidden="true">DAW</div>
-          <div><span class="kicker">03 / Archivo de estudio</span><h2 id="titulo-apuntes">Aprender y compartir.</h2>
+          <div><span class="kicker">04 / Archivo de estudio</span><h2 id="titulo-apuntes">Aprender y compartir.</h2>
             <div class="contenido"><p>He ordenado mis apuntes y ejercicios de primero y segundo de DAW por asignatura. Hay código, entregas, resúmenes para examen y guías que he preparado para estudiar.</p>
             <p>Los materiales de clase que no puedo redistribuir aparecen señalados en el inventario del repositorio.</p>
             <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver las asignaturas ↗</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip">Descargar ZIP ↗</a></p></div>
@@ -210,7 +311,7 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
 
       <section class="bloque" id="repositorios" aria-labelledby="titulo-repositorios">
         <div class="contenedor">
-          <span class="kicker">04 / Más código</span><h2 id="titulo-repositorios">Mis repositorios.</h2>
+          <span class="kicker">05 / Más código</span><h2 id="titulo-repositorios">Mis repositorios.</h2>
           <p class="repo-nota">Puedes ver el contenido en GitHub o descargar una copia en ZIP. Los apuntes incluyen archivos para estudiar; algunos repositorios son ejercicios y pruebas.</p>
           <div class="repo-controles" id="repo-controles"><div class="filtros" role="group" aria-label="Filtrar repositorios"><button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" class="filtro" data-filtro="propios" aria-pressed="false">Mis repositorios</button><button type="button" class="filtro" data-filtro="otros" aria-pressed="false">De otros autores</button></div><label class="solo-lectores" for="buscar-repos">Buscar repositorios</label><input id="buscar-repos" class="buscar" type="search" placeholder="Buscar repositorios…" autocomplete="off"></div><p class="resultados" id="resultado-repos" role="status" aria-live="polite"></p><p id="sin-resultados" class="sin-resultados" hidden>No hay repositorios que coincidan. Prueba otra búsqueda.</p>
           <div class="repo-seccion" data-grupo="propios"><div class="repos-grid">
