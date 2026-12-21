@@ -10,18 +10,18 @@
     <style>
 :root{
   color-scheme:light;
-  --fondo:#f4f0e7;--panel:#fffdf8;--texto:#303a3b;--secundario:#586365;
+  --fondo:#f4f0e7;--panel:#faf7ef;--texto:#303a3b;--secundario:#586365;
   --acento:#a85134;--acento-hover:#843c25;--borde:#d6d1c6;--suave:#e8e2d7;
-  --sombra:0 12px 36px rgba(49,58,58,.07)
+  --sombra:0 18px 45px rgba(49,58,58,.10)
 }
 html[data-tema="oscuro"]{
-  color-scheme:dark;--fondo:#202b2c;--panel:#2b3738;--texto:#f3efe7;--secundario:#c2cbc7;
+  color-scheme:dark;--fondo:#202b2c;--panel:#293536;--texto:#f3efe7;--secundario:#c2cbc7;
   --acento:#e49a74;--acento-hover:#f6b692;--borde:#4a5958;--suave:#354243;
-  --sombra:0 14px 40px rgba(0,0,0,.12)
+  --sombra:0 20px 50px rgba(0,0,0,.18)
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:95px}
-body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif;line-height:1.65;transition:background .3s,color .3s}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif;line-height:1.55;transition:background .3s,color .3s}
 a{color:inherit}button,input{font:inherit}
 :focus-visible{outline:3px solid var(--acento);outline-offset:4px}
 .contenedor{width:min(1360px,calc(100% - 64px));margin-inline:auto}
@@ -30,86 +30,104 @@ a{color:inherit}button,input{font:inherit}
 .cabecera{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--borde);transition:background .3s}
 .cabecera .contenedor{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .marca{display:inline-flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
-.marca img{width:43px;height:43px;object-fit:cover;border-radius:6px;border:1px solid var(--borde)}
+.marca img{width:43px;height:43px;object-fit:cover;border-radius:4px;border:1px solid var(--borde);transition:transform .35s}
+.marca:hover img{transform:rotate(-8deg)}
 .marca span{color:var(--acento)}
 .nav-area{display:flex;align-items:center;gap:22px}
 nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 nav a{font-size:.92rem;text-decoration:none;color:var(--secundario);transition:color .2s}
 nav a:hover,nav a[aria-current="location"],.enlace:hover{color:var(--acento)}
-.tema-boton{border:1px solid var(--borde);border-radius:100px;background:var(--panel);color:var(--texto);padding:7px 12px;cursor:pointer;white-space:nowrap}
-.tema-boton:hover{border-color:var(--acento)}
-.hero{padding:clamp(72px,10vw,128px) 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.9fr);align-items:center;gap:clamp(24px,6vw,80px)}
-.hero-copy{min-width:0}.hero-visual{margin:0;padding:16px;background:#f4f0e7;border:1px solid #d6d1c6;border-radius:16px;box-shadow:var(--sombra);transform:rotate(-2deg);transition:transform .35s ease,box-shadow .35s}
-.hero-visual:hover{transform:rotate(0) translateY(-5px);box-shadow:0 18px 45px rgba(49,58,58,.14)}
-.hero-visual img{display:block;width:100%;height:auto}
-.hero-visual figcaption{color:#586365;font-size:.81rem;text-align:center;letter-spacing:.08em;text-transform:uppercase}
-.etiqueta{display:inline-block;color:var(--acento);font-size:.79rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.tema-boton{border:1px solid var(--borde);border-radius:100px;background:var(--panel);color:var(--texto);padding:7px 12px;cursor:pointer;white-space:nowrap;transition:border-color .2s,transform .2s}
+.tema-boton:hover{border-color:var(--acento);transform:translateY(-2px)}
+.hero{padding:clamp(72px,8vw,118px) 0 70px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);align-items:center;gap:clamp(28px,5vw,86px)}
+.hero-copy{min-width:0}
+.etiqueta,.kicker,.numero,.placa-codigo,.trabajo-tipo,.repo-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.etiqueta{display:flex;align-items:center;gap:13px;color:var(--acento)}
+.etiqueta::before{content:"";width:31px;height:2px;background:currentColor}
 h1,h2,h3,p{margin-top:0}
-h1{margin:18px 0 24px;font-size:clamp(3rem,7vw,5.7rem);line-height:1.04;letter-spacing:-.065em}
-h1 span{color:var(--acento)}
-.intro{max-width:680px;color:var(--secundario);font-size:clamp(1.09rem,2vw,1.27rem)}
-.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+h1{max-width:950px;margin:27px 0 24px;font-size:clamp(3.8rem,7.7vw,8.6rem);line-height:.95;letter-spacing:-.075em;font-weight:800}
+h1 span{display:inline-block;color:var(--acento);position:relative}
+h1 span::after{content:"";position:absolute;left:2px;right:3px;bottom:-.045em;height:.035em;background:currentColor;transform:scaleX(0);transform-origin:left;animation:trazo .8s .45s ease-out forwards}
+@keyframes trazo{to{transform:scaleX(1)}}
+.intro{max-width:630px;color:var(--secundario);font-size:clamp(1.09rem,1.5vw,1.28rem);line-height:1.65}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:31px}
 .hero .acciones{flex-wrap:nowrap;gap:8px}
-.hero .boton{padding-inline:10px;font-size:.94rem;white-space:nowrap}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:1px solid var(--acento);border-radius:8px;background:var(--acento);color:#fff;font-weight:700;text-decoration:none;transition:background .2s,transform .2s,border-color .2s}
-.boton:hover{background:var(--acento-hover);border-color:var(--acento-hover);transform:translateY(-3px)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:10px 17px;border:1px solid var(--borde);border-radius:4px;background:transparent;color:var(--texto);font-size:.92rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .22s,color .22s,transform .22s,border-color .22s}
+.boton:hover{border-color:var(--acento);color:var(--acento);transform:translateY(-3px)}
+.boton:not(.secundario){background:var(--acento);border-color:var(--acento);color:#fff}
+.boton:not(.secundario):hover{background:var(--acento-hover);border-color:var(--acento-hover);color:#fff}
 html[data-tema="oscuro"] .boton:not(.secundario),html[data-tema="oscuro"] .filtro[aria-pressed="true"],html[data-tema="oscuro"] .filtro:hover{color:#202b2c}
-.boton.secundario{background:transparent;color:var(--texto);border-color:var(--borde)}
-.boton.secundario:hover{border-color:var(--acento);color:var(--acento)}
-section.bloque{padding:82px 0;border-top:1px solid var(--borde)}
-.dos-columnas{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:44px}
-h2{font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.2;letter-spacing:-.04em}
-.contenido{max-width:720px;color:var(--secundario);font-size:1.05rem}
+.hero .boton{padding-inline:11px;font-size:.88rem}
+.hero-visual{margin:0;padding:16px;background:#f4f0e7;border:1px solid #d6d1c6;border-radius:8px;box-shadow:var(--sombra);transform:rotate(-2deg);transition:transform .4s ease,box-shadow .4s ease}
+.hero-visual:hover{transform:rotate(0) translateY(-7px);box-shadow:0 24px 55px rgba(49,58,58,.16)}
+.placa-codigo{display:flex;justify-content:space-between;align-items:center;margin:0 6px 15px;color:#586365}
+.placa-codigo::after{content:"●";font-size:.6rem;color:#a85134}
+.hero-visual img{display:block;width:100%;height:auto}
+.hero-visual figcaption{border-top:1px solid #d6d1c6;padding-top:13px;margin:8px 6px 0;color:#586365;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
+.cinta{border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+.cinta .contenedor{min-height:64px;display:flex;align-items:center;gap:18px}
+.cinta strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);white-space:nowrap}
+.cinta span{font-size:.87rem;color:var(--secundario);letter-spacing:.06em}
+section.bloque{padding:clamp(80px,9vw,140px) 0;border-bottom:1px solid var(--borde)}
+.kicker{display:block;color:var(--acento);margin-bottom:20px}
+.dos-columnas{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.5fr);gap:clamp(32px,8vw,130px)}
+h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;margin-bottom:28px}
+.contenido{max-width:740px;color:var(--secundario);font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.7}
 .contenido p{margin-bottom:18px}.contenido p:last-child{margin-bottom:0}
-.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tarjeta,.repo{border:1px solid var(--borde);border-radius:12px;background:var(--panel);transition:transform .25s,border-color .25s,box-shadow .25s}
-.tarjeta{padding:26px}
-.tarjeta:hover,.repo:hover{transform:translateY(-5px);border-color:var(--acento);box-shadow:var(--sombra)}
-.numero{display:block;color:var(--acento);font-size:.85rem;font-weight:700;margin-bottom:38px}
-h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
-.tarjeta p{margin-bottom:0;color:var(--secundario);font-size:.96rem}
-.lista{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
-.lista li{padding:6px 12px;border:1px solid var(--borde);border-radius:100px;color:var(--secundario);font-size:.91rem}
-.repos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
-.repo{padding:20px 22px;min-width:0}
-.repo h3{overflow-wrap:anywhere}
-.repo p{color:var(--secundario);margin-bottom:14px}
-.repo-enlaces{display:flex;flex-wrap:wrap;gap:8px 18px}
-.repo-enlaces a{color:var(--acento);font-weight:700;text-underline-offset:4px}
-.repo-subtitulo{margin-top:42px}
-.repo-nota{color:var(--secundario);max-width:740px}
-.repo-controles{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:28px 0}
+.lista{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 0;padding:0;list-style:none}
+.lista li{padding:6px 11px;border:1px solid var(--borde);border-radius:3px;color:var(--secundario);font-size:.83rem}
+.trabajos{border-top:1px solid var(--borde)}
+.trabajo{display:grid;grid-template-columns:65px minmax(0,1fr) 130px 36px;gap:20px;align-items:center;min-height:145px;padding:23px 10px 23px 0;border-bottom:1px solid var(--borde);text-decoration:none;transition:padding .3s,background .3s}
+.trabajo:hover{padding-left:16px;background:var(--suave)}
+.trabajo .numero{align-self:start;padding-top:11px;color:var(--acento)}
+.trabajo h3{margin:0 0 7px;font-size:clamp(1.5rem,2.4vw,2.65rem);line-height:1.1;letter-spacing:-.045em}
+.trabajo p{margin:0;color:var(--secundario);font-size:.95rem}
+.trabajo-tipo{color:var(--secundario)}
+.trabajo-flecha{font-size:1.5rem;color:var(--acento);transition:transform .3s}
+.trabajo:hover .trabajo-flecha{transform:translate(5px,-5px)}
+.archivo{display:grid;grid-template-columns:minmax(150px,.65fr) minmax(0,1fr);align-items:center;gap:clamp(25px,6vw,90px);padding:clamp(26px,5vw,68px);background:var(--suave);border:1px solid var(--borde)}
+.archivo-marca{font-size:clamp(7rem,15vw,15rem);font-weight:800;line-height:.8;letter-spacing:-.12em;color:var(--acento);opacity:.85}
+.archivo h2{margin-bottom:20px}
+.archivo .contenido{font-size:1.05rem}
+.archivo a.enlace{color:var(--acento);font-weight:700;text-underline-offset:5px}
+.repo-nota{color:var(--secundario);max-width:760px}
+.repo-controles{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:32px 0 16px}
 .filtros{display:flex;flex-wrap:wrap;gap:8px}
-.filtro{border:1px solid var(--borde);border-radius:100px;padding:8px 15px;background:var(--panel);color:var(--texto);cursor:pointer}
+.filtro{border:1px solid var(--borde);border-radius:100px;padding:8px 15px;background:transparent;color:var(--texto);cursor:pointer;transition:background .2s,color .2s}
 .filtro:hover,.filtro[aria-pressed="true"]{border-color:var(--acento);background:var(--acento);color:#fff}
-.buscar{min-width:min(100%,250px);padding:9px 14px;border:1px solid var(--borde);border-radius:8px;background:var(--panel);color:var(--texto)}
+.buscar{min-width:min(100%,250px);padding:9px 14px;border:1px solid var(--borde);border-radius:3px;background:var(--panel);color:var(--texto)}
 .buscar::placeholder{color:var(--secundario)}
-.resultados{color:var(--secundario);font-size:.92rem;margin:10px 0 0}
-.sin-resultados{padding:24px;border:1px dashed var(--borde);border-radius:10px;color:var(--secundario)}
+.resultados{color:var(--secundario);font-size:.85rem;margin:10px 0 28px}
+.sin-resultados{padding:24px;border:1px dashed var(--borde);color:var(--secundario)}
 [hidden]{display:none!important}
-.contacto{background:var(--suave)}
-.contacto h2{max-width:620px}.contacto p{max-width:590px;color:var(--secundario)}
-.pie{border-top:1px solid var(--borde);padding:26px 0;color:var(--secundario);font-size:.88rem}
+.repos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:35px;border-top:1px solid var(--borde)}
+.repo{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:155px;padding:24px 45px 24px 0;border-bottom:1px solid var(--borde);transition:background .25s,padding .25s}
+.repo:hover{background:var(--suave);padding-left:14px}
+.repo::after{content:"↗";position:absolute;right:12px;top:28px;color:var(--acento);font-size:1.2rem;transition:transform .25s}
+.repo:hover::after{transform:translate(4px,-4px)}
+.repo h3{margin:0 0 7px;font-size:1.35rem;letter-spacing:-.03em;overflow-wrap:anywhere}
+.repo p{color:var(--secundario);font-size:.92rem;margin:0 0 13px}
+.repo-enlaces{display:flex;flex-wrap:wrap;gap:8px 18px}
+.repo-enlaces a{color:var(--acento);font-size:.89rem;font-weight:700;text-underline-offset:4px}
+.repo-subtitulo{margin:50px 0 12px;font-size:1.35rem}
+.contacto{background:var(--suave);border-bottom:0!important}
+.contacto h2{max-width:780px}.contacto p{max-width:620px;color:var(--secundario);font-size:1.12rem}
+.pie{border-top:1px solid var(--borde);padding:30px 0;color:var(--secundario);font-size:.88rem}
 .pie .contenedor{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .enlace{text-underline-offset:4px}
 .subir{position:fixed;right:22px;bottom:22px;z-index:19;width:48px;height:48px;border:1px solid var(--borde);border-radius:50%;background:var(--panel);color:var(--acento);font-size:1.3rem;cursor:pointer;box-shadow:var(--sombra);transition:transform .2s}
 .subir:hover{transform:translateY(-4px)}
-.js .revelar{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.js .revelar{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
 .js .revelar.visible{opacity:1;transform:none}
-.js .tarjeta.revelar,.js .repo.revelar{transform:translateY(28px)}
-.js .tarjeta.revelar.visible,.js .repo.revelar.visible{transition-delay:var(--retraso,0ms)}
-.js .tarjeta:nth-child(2),.js .repo:nth-child(2){--retraso:110ms}
-.js .tarjeta:nth-child(3){--retraso:220ms}
-.js .tarjeta.revelar.visible:hover,.js .repo.revelar.visible:hover{transform:translateY(-5px);transition-delay:0ms}
+.js .trabajo.revelar.visible:hover{transform:translateX(0)}
 .js .hero-visual.revelar.visible{transform:rotate(-2deg)}
-.js .hero-visual.revelar.visible:hover{transform:rotate(0) translateY(-5px)}
-@media(max-width:1120px){.hero-grid{grid-template-columns:1fr}.hero-visual{width:min(100%,480px)}}
-@media(max-width:900px){.cabecera .contenedor{align-items:flex-start;flex-direction:column;padding:12px 0;gap:8px}.nav-area{width:100%;justify-content:space-between;gap:12px}}
-@media(max-width:760px){.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.dos-columnas,.tarjetas,.repos-grid{grid-template-columns:1fr}.dos-columnas{gap:12px}section.bloque{padding:62px 0}.numero{margin-bottom:18px}}
-@media(max-width:520px){.js .hero-visual.revelar.visible{transform:none}html{scroll-padding-top:145px}.contenedor{width:min(100% - 32px,1120px)}.hero{padding:62px 0}.hero-visual{transform:none}nav{gap:5px 13px}.nav-area{align-items:flex-start}.tema-boton{font-size:.84rem;padding:5px 8px}.repo-controles{align-items:stretch}.buscar{width:100%}}
+.js .hero-visual.revelar.visible:hover{transform:rotate(0) translateY(-7px)}
+@media(max-width:1100px){.hero-grid{grid-template-columns:1fr}.hero-visual{width:min(100%,560px)}}
+@media(max-width:900px){.cabecera .contenedor{align-items:flex-start;flex-direction:column;padding:12px 0;gap:8px}.nav-area{width:100%;justify-content:space-between;gap:12px}.dos-columnas{grid-template-columns:1fr;gap:20px}}
+@media(max-width:760px){.contenedor{width:calc(100% - 32px)}.hero{padding:68px 0 60px}.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.cinta .contenedor{align-items:flex-start;flex-direction:column;justify-content:center;gap:3px;padding:13px 0}.trabajo{grid-template-columns:40px minmax(0,1fr) 25px;gap:12px;min-height:135px}.trabajo-tipo{display:none}.archivo{grid-template-columns:1fr}.archivo-marca{font-size:7rem}.repos-grid{grid-template-columns:1fr}section.bloque{padding:75px 0}}
+@media(max-width:520px){html{scroll-padding-top:145px}.hero-visual{transform:none}.js .hero-visual.revelar.visible{transform:none}.hero-visual figcaption{font-size:.65rem}h1{font-size:clamp(3.5rem,15vw,5.7rem)}nav{gap:5px 13px}.nav-area{align-items:flex-start}.tema-boton{font-size:.84rem;padding:5px 8px}.repo-controles{align-items:stretch}.buscar{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .revelar{opacity:1;transform:none}}
-
     </style>
   </head>
   <body>
@@ -119,7 +137,7 @@ h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
         <a class="marca" href="#inicio" aria-label="Zinck Murcia, ir al inicio"><img src="assets/zinck-emblema.webp" width="43" height="43" alt=""><span>zinckmurcia</span></a>
         <div class="nav-area"><nav aria-label="Navegación principal">
           <a href="#sobre-mi">Sobre mí</a>
-          <a href="#lo-que-hago">Lo que hago</a>
+          <a href="#lo-que-hago">Trabajos</a>
           <a href="#apuntes">Apuntes</a>
           <a href="#repositorios">Repositorios</a>
           <a href="#contacto">Contacto</a>
@@ -130,69 +148,69 @@ h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
     <main id="inicio">
       <div class="hero">
         <div class="contenedor hero-grid">
-          <div class="hero-copy"><span class="etiqueta">Desarrollo de aplicaciones web · Murcia</span>
-          <h1>Hola, soy Diego<span>.</span></h1>
-          <p class="intro">Estudio segundo de DAW y me gusta crear páginas claras, útiles y fáciles de usar. Aquí puedes conocer un poco mejor cómo trabajo y lo que estoy aprendiendo.</p>
-          <div class="acciones">
-            <a class="boton" href="https://github.com/zinckmurcia">Ver mi GitHub</a>
-            <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Mi LinkedIn</a>
-            <a class="boton secundario" href="Diego_Rodriguez_CV.pdf">Ver currículo (PDF)</a>
-            <a class="boton secundario" href="https://github.com/zinckmurcia/apuntes-daw">Ver apuntes de DAW</a>
-          </div></div>
-          <figure class="hero-visual"><img src="assets/zinck-logo.webp" width="900" height="454" alt="Logotipo ZINCK Murcia en zinc gris y terracota"><figcaption>Zn · pensar, crear, compartir</figcaption></figure>
+          <div class="hero-copy">
+            <span class="etiqueta">Diego Rodríguez · Desarrollo web</span>
+            <h1>Hola, soy<br>Diego<span>.</span></h1>
+            <p class="intro">Estudio segundo de DAW en Murcia. Me gusta crear webs claras, útiles y fáciles de usar. También disfruto ordenando datos, aprendiendo cosas nuevas y trabajando con otras personas.</p>
+            <div class="acciones">
+              <a class="boton" href="https://github.com/zinckmurcia">Ver mi GitHub</a>
+              <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Mi LinkedIn</a>
+              <a class="boton secundario" href="Diego_Rodriguez_CV.pdf">Ver currículo (PDF)</a>
+              <a class="boton secundario" href="https://github.com/zinckmurcia/apuntes-daw">Ver apuntes de DAW</a>
+            </div>
+          </div>
+          <figure class="hero-visual">
+            <div class="placa-codigo" aria-hidden="true"><span>ZN / 30</span><span>Murcia · 2026</span></div>
+            <img src="assets/zinck-logo.webp" width="900" height="454" alt="Logotipo ZINCK Murcia en zinc gris y terracota">
+            <figcaption>Zn · pensar, crear, compartir</figcaption>
+          </figure>
         </div>
       </div>
+      <div class="cinta" aria-label="Tecnologías que estoy aprendiendo"><div class="contenedor"><strong>En mi mesa</strong><span>HTML · CSS · JavaScript · PHP · SQL · Python · Git</span></div></div>
 
       <section class="bloque" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
         <div class="contenedor dos-columnas">
-          <h2 id="titulo-sobre-mi">Sobre mí</h2>
+          <div><span class="kicker">01 / Sobre mí</span><h2 id="titulo-sobre-mi">Del trato con personas al código.</h2></div>
           <div class="contenido">
-            <p>Estoy cursando Desarrollo de Aplicaciones Web en el IES José Planes. Antes hice formación en programación de sistemas, desarrollo web y sistemas microinformáticos.</p>
-            <p>Vengo de trabajar con personas, organizar equipos y resolver problemas del día a día. Esa experiencia me ayuda a escuchar, ordenar el trabajo y colaborar con otros. Ahora quiero llevarla al desarrollo web y seguir aprendiendo con proyectos reales.</p>
+            <p>Estoy cursando Desarrollo de Aplicaciones Web en el IES José Planes. Antes estudié programación de sistemas, desarrollo web y sistemas microinformáticos.</p>
+            <p>Vengo de coordinar equipos y resolver problemas del día a día. Eso me ha enseñado a escuchar, organizar el trabajo y buscar soluciones prácticas. Ahora aplico esa experiencia a lo que hago en la web.</p>
+            <ul class="lista" aria-label="Áreas de trabajo"><li>Desarrollo web</li><li>Bases de datos</li><li>Python</li><li>Trabajo en equipo</li></ul>
           </div>
         </div>
       </section>
 
       <section class="bloque" id="lo-que-hago" aria-labelledby="titulo-lo-que-hago">
         <div class="contenedor">
-          <h2 id="titulo-lo-que-hago">Lo que estoy trabajando</h2>
-          <div class="tarjetas">
-            <article class="tarjeta">
-              <span class="numero">01</span>
-              <h3>Desarrollo web</h3>
-              <p>Practico con HTML, CSS, JavaScript y PHP para construir páginas y aplicaciones fáciles de entender.</p>
-            </article>
-            <article class="tarjeta">
-              <span class="numero">02</span>
-              <h3>Datos y herramientas</h3>
-              <p>Trabajo con SQL y Python, y utilizo Git para organizar los cambios en el código.</p>
-            </article>
-            <article class="tarjeta">
-              <span class="numero">03</span>
-              <h3>Trabajo en equipo</h3>
-              <p>He coordinado equipos en otros sectores. Me gusta escuchar, compartir ideas y sacar el trabajo adelante entre todos.</p>
-            </article>
+          <span class="kicker">02 / Trabajo seleccionado</span>
+          <h2 id="titulo-lo-que-hago">Cosas que ya puedes ver.</h2>
+          <div class="trabajos">
+            <a class="trabajo" href="https://zinckmurcia.github.io/">
+              <span class="numero">01</span><div><h3>Esta web</h3><p>Mi espacio para presentarme, reunir mis trabajos y poner en práctica diseño e interacción.</p></div><span class="trabajo-tipo">HTML · CSS · JS</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
+            </a>
+            <a class="trabajo" href="https://github.com/zinckmurcia/apuntes-daw/tree/main/Formacion-complementaria/AC-2022-2209/proyecto-final">
+              <span class="numero">02</span><div><h3>Quirino Vallejera</h3><p>Proyecto final de formación: gestión de un taller ficticio con Python, Tkinter y SQLite.</p></div><span class="trabajo-tipo">Python · SQLite</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
+            </a>
+            <a class="trabajo" href="https://github.com/zinckmurcia/apuntes-daw">
+              <span class="numero">03</span><div><h3>Apuntes DAW</h3><p>Ejercicios, resúmenes y materiales propios que he ido ordenando por asignatura.</p></div><span class="trabajo-tipo">Estudio · Código</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
+            </a>
           </div>
-          <ul class="lista" aria-label="Tecnologías que estoy aprendiendo">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>Python</li><li>Git</li>
-          </ul>
         </div>
       </section>
 
       <section class="bloque" id="apuntes" aria-labelledby="titulo-apuntes">
-        <div class="contenedor dos-columnas">
-          <h2 id="titulo-apuntes">Apuntes y ejercicios</h2>
-          <div class="contenido">
-            <p>He ordenado mis apuntes y ejercicios de primero y segundo de DAW por asignatura. Hay código, entregas, resúmenes para examen y guías que he preparado para estudiar.</p>
-            <p>Cada asignatura tiene su propia página con los archivos disponibles. Los materiales de clase que no puedo redistribuir aparecen señalados en el inventario del repositorio.</p>
-            <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver todas las asignaturas</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip">Descargar los apuntes (ZIP)</a></p>
+        <div class="contenedor archivo">
+          <div class="archivo-marca" aria-hidden="true">DAW</div>
+          <div><span class="kicker">03 / Archivo de estudio</span><h2 id="titulo-apuntes">Aprender y compartir.</h2>
+            <div class="contenido"><p>He ordenado mis apuntes y ejercicios de primero y segundo de DAW por asignatura. Hay código, entregas, resúmenes para examen y guías que he preparado para estudiar.</p>
+            <p>Los materiales de clase que no puedo redistribuir aparecen señalados en el inventario del repositorio.</p>
+            <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver las asignaturas ↗</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip">Descargar ZIP ↗</a></p></div>
           </div>
         </div>
       </section>
 
       <section class="bloque" id="repositorios" aria-labelledby="titulo-repositorios">
         <div class="contenedor">
-          <h2 id="titulo-repositorios">Mis repositorios</h2>
+          <span class="kicker">04 / Más código</span><h2 id="titulo-repositorios">Mis repositorios.</h2>
           <p class="repo-nota">Puedes ver el contenido en GitHub o descargar una copia en ZIP. Los apuntes incluyen archivos para estudiar; algunos repositorios son ejercicios y pruebas.</p>
           <div class="repo-controles" id="repo-controles"><div class="filtros" role="group" aria-label="Filtrar repositorios"><button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" class="filtro" data-filtro="propios" aria-pressed="false">Mis repositorios</button><button type="button" class="filtro" data-filtro="otros" aria-pressed="false">De otros autores</button></div><label class="solo-lectores" for="buscar-repos">Buscar repositorios</label><input id="buscar-repos" class="buscar" type="search" placeholder="Buscar repositorios…" autocomplete="off"></div><p class="resultados" id="resultado-repos" role="status" aria-live="polite"></p><p id="sin-resultados" class="sin-resultados" hidden>No hay repositorios que coincidan. Prueba otra búsqueda.</p>
           <div class="repo-seccion" data-grupo="propios"><div class="repos-grid">
@@ -353,7 +371,7 @@ h3{margin-bottom:10px;font-size:1.2rem;line-height:1.25}
               observador.unobserve(entrada.target);
             }
           }), {threshold:.08});
-          document.querySelectorAll('.bloque .contenedor, .hero-copy, .hero-visual, .tarjeta, .repo').forEach(elemento => {
+          document.querySelectorAll('.bloque .contenedor, .hero-copy, .hero-visual, .trabajo, .repo').forEach(elemento => {
             elemento.classList.add('revelar');
             observador.observe(elemento);
           });
