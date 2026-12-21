@@ -98,6 +98,15 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
 .archivo h2{margin-bottom:20px}
 .archivo .contenido{font-size:1.05rem}
 .archivo a.enlace{color:var(--acento);font-weight:700;text-underline-offset:5px}
+.asignaturas-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,70px);border-top:1px solid var(--borde);padding-top:34px}
+.asignaturas-bloque h3,.formacion-bloque h3{margin:0 0 12px;font-size:1.28rem;letter-spacing:-.03em}
+.asignaturas-lista{list-style:none;padding:0;margin:0}
+.asignaturas-lista a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 0;border-bottom:1px solid var(--borde);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35;transition:padding .2s,color .2s}
+.asignaturas-lista a:hover{padding-left:7px;color:var(--acento)}
+.asignaturas-lista a span:last-child{color:var(--acento);flex:none;font-weight:700}
+.formacion-bloque{grid-column:1/-1;border-top:1px solid var(--borde);padding-top:30px}
+.formacion-bloque p{color:var(--secundario);font-size:.95rem;max-width:780px}
+.formacion-bloque .asignaturas-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,70px)}
 .repo-nota{color:var(--secundario);max-width:760px}
 .repo-controles{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:32px 0 16px}
 .filtros{display:flex;flex-wrap:wrap;gap:8px}
@@ -145,7 +154,7 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
   .js .tema-boton{align-self:stretch}
 }
 @media(max-width:900px){.dos-columnas{grid-template-columns:1fr;gap:20px}}
-@media(max-width:760px){.contenedor{width:calc(100% - 32px)}.hero{padding:68px 0 60px}.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.cinta .contenedor{align-items:flex-start;flex-direction:column;justify-content:center;gap:3px;padding:13px 0}.trabajo{grid-template-columns:40px minmax(0,1fr) 25px;gap:12px;min-height:135px}.trabajo-tipo{display:none}.archivo{grid-template-columns:1fr}.archivo-marca{font-size:7rem}.repos-grid{grid-template-columns:1fr}section.bloque{padding:75px 0}}
+@media(max-width:760px){.contenedor{width:calc(100% - 32px)}.hero{padding:68px 0 60px}.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.cinta .contenedor{align-items:flex-start;flex-direction:column;justify-content:center;gap:3px;padding:13px 0}.trabajo{grid-template-columns:40px minmax(0,1fr) 25px;gap:12px;min-height:135px}.trabajo-tipo{display:none}.archivo{grid-template-columns:1fr}.archivo-marca{font-size:7rem}.asignaturas-grid,.formacion-bloque .asignaturas-lista{grid-template-columns:1fr}.repos-grid{grid-template-columns:1fr}section.bloque{padding:75px 0}}
 @media(max-width:520px){.hero-visual{transform:none}.js .hero-visual.revelar.visible{transform:none}.hero-visual figcaption{font-size:.65rem}h1{font-size:clamp(3.5rem,15vw,5.7rem)}.marca{font-size:1rem}.marca img{width:40px;height:40px}.repo-controles{align-items:stretch}.buscar{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .revelar{opacity:1;transform:none}}
 
@@ -239,10 +248,10 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
               <h3>Estudios y formación</h3>
               <div class="cv-lista">
                 <article class="cv-item"><span class="cv-fecha">2025—27</span><div><h4>Desarrollo de Aplicaciones Web</h4><p>Grado Superior · IES José Planes, Murcia</p><small>En curso; segundo año.</small></div></article>
-                <article class="cv-item"><span class="cv-fecha">2024—25</span><div><h4>Desarrollo de Aplicaciones con Tecnologías Web</h4><p>IFCD0210 · Defoin · 590 horas</p><small>Programación en cliente y servidor, bases de datos e implantación.</small></div></article>
+                <article class="cv-item" id="formacion-web"><span class="cv-fecha">2024—25</span><div><h4>Desarrollo de Aplicaciones con Tecnologías Web</h4><p>IFCD0210 · Defoin · 590 horas</p><small>Programación en cliente y servidor, bases de datos e implantación.</small></div></article>
                 <article class="cv-item"><span class="cv-fecha">2023—24</span><div><h4>Programación de Sistemas Informáticos</h4><p>IFCT0609 · Ares-Infer · 590 horas</p><small>Python, software y servicios informáticos.</small></div></article>
-                <article class="cv-item"><span class="cv-fecha">2023</span><div><h4>Sistemas Microinformáticos</h4><p>IFCT0209 · Grupo Método · 600 horas</p><small>Instalación, configuración y mantenimiento de equipos y redes.</small></div></article>
-                <article class="cv-item"><span class="cv-fecha">2011</span><div><h4>Preparador de Imagen</h4><p>Formato Formación · 550 horas</p><small>Photoshop, Illustrator, InDesign y QuarkXPress.</small></div></article>
+                <article class="cv-item" id="formacion-micro"><span class="cv-fecha">2023</span><div><h4>Sistemas Microinformáticos</h4><p>IFCT0209 · Grupo Método · 600 horas</p><small>Instalación, configuración y mantenimiento de equipos y redes.</small></div></article>
+                <article class="cv-item" id="formacion-imagen"><span class="cv-fecha">2011</span><div><h4>Preparador de Imagen</h4><p>Formato Formación · 550 horas</p><small>Photoshop, Illustrator, InDesign y QuarkXPress.</small></div></article>
               </div>
             </div>
             <div class="cv-col">
@@ -325,12 +334,43 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
           <div><span class="kicker">04 / Archivo de estudio</span><h2 id="titulo-apuntes">Aprender y compartir.</h2>
             <div class="contenido"><p>He ordenado mis apuntes y ejercicios de primero y segundo de DAW por asignatura. Hay código, entregas, resúmenes para examen y guías que he preparado para estudiar.</p>
             <p>Los materiales de clase que no puedo redistribuir aparecen señalados en el inventario del repositorio.</p>
-            <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver las asignaturas ↗</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip">Descargar ZIP ↗</a></p></div>
+            <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver todo el repositorio ↗</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip">Descargar ZIP ↗</a></p></div>
+          </div>
+          <div class="asignaturas-grid">
+            <div class="asignaturas-bloque"><h3>Primero de DAW</h3><ul class="asignaturas-lista">
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Bases-de-Datos">Bases de Datos <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Digitalizacion">Digitalización <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Entornos-de-Desarrollo">Entornos de Desarrollo <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/IPE-I">IPE I <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Ingles">Inglés <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Lenguajes-de-Marcas">Lenguajes de Marcas <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Programacion">Programación <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Sistemas-Informaticos">Sistemas Informáticos <span aria-hidden="true">↗</span></a></li>
+            </ul></div>
+            <div class="asignaturas-bloque"><h3>Segundo de DAW</h3><ul class="asignaturas-lista">
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Desarrollo-Web-Cliente">Desarrollo Web en Entorno Cliente <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Desarrollo-Web-Servidor">Desarrollo Web en Entorno Servidor <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Despliegue-de-Aplicaciones-Web">Despliegue de Aplicaciones Web <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Diseno-Interfaces-Web">Diseño de Interfaces Web <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Fundamentos-IA">Fundamentos de IA <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/IPE-II">IPE II <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Proyecto-Intermodular">Proyecto Intermodular <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Sostenibilidad">Sostenibilidad <span aria-hidden="true">↗</span></a></li>
+            </ul></div>
+          </div>
+          <div class="formacion-bloque"><h3>Otras formaciones</h3>
+            <p>También he estudiado fuera del ciclo. La formación de Python tiene ejercicios y proyecto final en GitHub; los demás enlaces llevan a la ficha de cada estudio en mi currículo.</p>
+            <ul class="asignaturas-lista">
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/Formacion-complementaria/AC-2022-2209">Programación de Sistemas Informáticos · materiales <span aria-hidden="true">↗</span></a></li>
+              <li><a href="#formacion-web">Desarrollo con Tecnologías Web · ficha <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#formacion-micro">Sistemas Microinformáticos · ficha <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#formacion-imagen">Preparador de Imagen · ficha <span aria-hidden="true">↓</span></a></li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section class="bloque" id="repositorios" aria-labelledby="titulo-repositorios">
+            <section class="bloque" id="repositorios" aria-labelledby="titulo-repositorios">
         <div class="contenedor">
           <span class="kicker">05 / Más código</span><h2 id="titulo-repositorios">Mis repositorios.</h2>
           <p class="repo-nota">Puedes ver el contenido en GitHub o descargar una copia en ZIP. Los apuntes incluyen archivos para estudiar; algunos repositorios son ejercicios y pruebas.</p>
@@ -404,9 +444,10 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
       <section class="bloque contacto" id="contacto" aria-labelledby="titulo-contacto">
         <div class="contenedor">
           <h2 id="titulo-contacto">¿Hablamos?</h2>
-          <p>Si quieres saber más sobre mi perfil o mi formación, puedes escribirme por LinkedIn. También puedes ver mi currículo y mis repositorios de GitHub.</p>
+          <p>Si quieres hablar conmigo sobre mi perfil o mi formación, puedes escribirme a <a class="enlace" href="mailto:zinckmurcia@hotmail.com">zinckmurcia@hotmail.com</a>. También estoy en LinkedIn y puedes ver mis repositorios de GitHub.</p>
           <div class="acciones">
-            <a class="boton" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Contactar por LinkedIn</a>
+            <a class="boton" href="mailto:zinckmurcia@hotmail.com">Enviar correo</a>
+            <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Contactar por LinkedIn</a>
             <a class="boton secundario" href="https://github.com/zinckmurcia?tab=repositories">Ver repositorios</a>
           </div>
         </div>
