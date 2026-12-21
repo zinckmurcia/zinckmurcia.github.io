@@ -28,17 +28,24 @@ a{color:inherit}button,input{font:inherit}
 .solo-lectores{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .progreso{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:30;background:var(--acento);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .cabecera{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--borde);transition:background .3s}
-.cabecera .contenedor{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cabecera .contenedor{position:relative;min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .marca{display:inline-flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
 .marca img{width:43px;height:43px;object-fit:cover;border-radius:4px;border:1px solid var(--borde);transition:transform .35s}
 .marca:hover img{transform:rotate(-8deg)}
 .marca span{color:var(--acento)}
 .nav-area{display:flex;align-items:center;gap:22px}
-nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+nav{display:flex;flex-wrap:nowrap;gap:8px 20px}
 nav a{font-size:.92rem;text-decoration:none;color:var(--secundario);transition:color .2s}
 nav a:hover,nav a[aria-current="location"],.enlace:hover{color:var(--acento)}
 .tema-boton{border:1px solid var(--borde);border-radius:100px;background:var(--panel);color:var(--texto);padding:7px 12px;cursor:pointer;white-space:nowrap;transition:border-color .2s,transform .2s}
 .tema-boton:hover{border-color:var(--acento);transform:translateY(-2px)}
+.menu-boton{display:none;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--borde);border-radius:4px;background:var(--panel);color:var(--texto);font-weight:700;cursor:pointer}
+.menu-boton:hover,.menu-boton[aria-expanded="true"]{border-color:var(--acento);color:var(--acento)}
+.menu-icono{width:20px;display:grid;gap:4px}
+.menu-icono i{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.menu-boton[aria-expanded="true"] .menu-icono i:first-child{transform:translateY(6px) rotate(45deg)}
+.menu-boton[aria-expanded="true"] .menu-icono i:nth-child(2){opacity:0}
+.menu-boton[aria-expanded="true"] .menu-icono i:last-child{transform:translateY(-6px) rotate(-45deg)}
 .hero{padding:clamp(72px,8vw,118px) 0 70px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);align-items:center;gap:clamp(28px,5vw,86px)}
 .hero-copy{min-width:0}
@@ -124,9 +131,22 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
 .js .hero-visual.revelar.visible{transform:rotate(-2deg)}
 .js .hero-visual.revelar.visible:hover{transform:rotate(0) translateY(-7px)}
 @media(max-width:1100px){.hero-grid{grid-template-columns:1fr}.hero-visual{width:min(100%,560px)}}
-@media(max-width:900px){.cabecera .contenedor{align-items:flex-start;flex-direction:column;padding:12px 0;gap:8px}.nav-area{width:100%;justify-content:space-between;gap:12px}.dos-columnas{grid-template-columns:1fr;gap:20px}}
+@media(max-width:980px){
+  html{scroll-padding-top:82px}
+  .cabecera .contenedor{min-height:70px;gap:12px;flex-wrap:wrap}
+  .js .menu-boton{display:inline-flex}
+  .nav-area{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-bottom:14px}
+  .nav-area nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .nav-area nav a{display:block;padding:12px 8px;border-bottom:1px solid var(--borde);font-size:1rem}
+  .tema-boton{align-self:flex-start;border-radius:4px;min-height:42px}
+  .js .nav-area{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;width:auto;padding:10px 20px 20px;background:var(--panel);border:1px solid var(--borde);border-top:0;box-shadow:var(--sombra)}
+  .js .cabecera[data-menu-abierto] .nav-area{display:flex}
+  .js .nav-area nav{grid-template-columns:1fr}
+  .js .tema-boton{align-self:stretch}
+}
+@media(max-width:900px){.dos-columnas{grid-template-columns:1fr;gap:20px}}
 @media(max-width:760px){.contenedor{width:calc(100% - 32px)}.hero{padding:68px 0 60px}.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.cinta .contenedor{align-items:flex-start;flex-direction:column;justify-content:center;gap:3px;padding:13px 0}.trabajo{grid-template-columns:40px minmax(0,1fr) 25px;gap:12px;min-height:135px}.trabajo-tipo{display:none}.archivo{grid-template-columns:1fr}.archivo-marca{font-size:7rem}.repos-grid{grid-template-columns:1fr}section.bloque{padding:75px 0}}
-@media(max-width:520px){html{scroll-padding-top:145px}.hero-visual{transform:none}.js .hero-visual.revelar.visible{transform:none}.hero-visual figcaption{font-size:.65rem}h1{font-size:clamp(3.5rem,15vw,5.7rem)}nav{gap:5px 13px}.nav-area{align-items:flex-start}.tema-boton{font-size:.84rem;padding:5px 8px}.repo-controles{align-items:stretch}.buscar{width:100%}}
+@media(max-width:520px){.hero-visual{transform:none}.js .hero-visual.revelar.visible{transform:none}.hero-visual figcaption{font-size:.65rem}h1{font-size:clamp(3.5rem,15vw,5.7rem)}.marca{font-size:1rem}.marca img{width:40px;height:40px}.repo-controles{align-items:stretch}.buscar{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .revelar{opacity:1;transform:none}}
 
 /* Currículo */
@@ -162,7 +182,8 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
     <header class="cabecera">
       <div class="contenedor">
         <a class="marca" href="#inicio" aria-label="Zinck Murcia, ir al inicio"><img src="assets/zinck-emblema.webp" width="43" height="43" alt=""><span>zinckmurcia</span></a>
-        <div class="nav-area"><nav aria-label="Navegación principal">
+        <button class="menu-boton" type="button" id="menu-boton" aria-controls="navegacion-sitio" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="menu-icono" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-etiqueta">Menú</span></button>
+        <div class="nav-area" id="navegacion-sitio"><nav aria-label="Navegación principal">
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#curriculo">Currículo</a>
           <a href="#lo-que-hago">Trabajos</a>
@@ -416,6 +437,37 @@ h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;mar
           try { localStorage.setItem('zinck-tema', root.dataset.tema); } catch (_) {}
           actualizarBotonTema();
         });
+
+        const cabecera = document.querySelector('.cabecera');
+        const menuBoton = document.getElementById('menu-boton');
+        const menuEtiqueta = menuBoton.querySelector('.menu-etiqueta');
+        const navArea = document.getElementById('navegacion-sitio');
+        const menuCompacto = matchMedia('(max-width:980px)');
+        function cerrarMenu(devolverFoco = false) {
+          cabecera.removeAttribute('data-menu-abierto');
+          menuBoton.setAttribute('aria-expanded', 'false');
+          menuBoton.setAttribute('aria-label', 'Abrir menú de navegación');
+          menuEtiqueta.textContent = 'Menú';
+          if (devolverFoco) menuBoton.focus();
+        }
+        menuBoton.addEventListener('click', () => {
+          if (menuBoton.getAttribute('aria-expanded') === 'true') {
+            cerrarMenu();
+          } else {
+            cabecera.setAttribute('data-menu-abierto', '');
+            menuBoton.setAttribute('aria-expanded', 'true');
+            menuBoton.setAttribute('aria-label', 'Cerrar menú de navegación');
+            menuEtiqueta.textContent = 'Cerrar';
+          }
+        });
+        navArea.querySelectorAll('nav a').forEach(enlace => enlace.addEventListener('click', () => cerrarMenu()));
+        document.addEventListener('keydown', evento => {
+          if (evento.key === 'Escape' && menuBoton.getAttribute('aria-expanded') === 'true') cerrarMenu(true);
+        });
+        document.addEventListener('click', evento => {
+          if (!cabecera.contains(evento.target) && menuBoton.getAttribute('aria-expanded') === 'true') cerrarMenu();
+        });
+        menuCompacto.addEventListener('change', () => cerrarMenu());
 
         const grupos = [...document.querySelectorAll('.repo-seccion')];
         const botones = [...document.querySelectorAll('.filtro')];
