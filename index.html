@@ -1,623 +1,623 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Diego Alfonso Rodríguez Aguilera, estudiante de Desarrollo de Aplicaciones Web. Desarrollo web, datos y trabajo en equipo.">
-    <meta name="theme-color" content="#f6f9ff">
-    
-    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.35%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2375dbff%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23286aff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230024cf%22%2F%3E%3C%2FlinearGradient%3E%3Cpath%20id%3D%22b%22%20d%3D%22M2%2032Q0%2035%204%2038L29%2051Q32%2053%2035%2051L60%2038Q64%2035%2062%2032L32%2046Z%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20y%3D%2212%22%20fill%3D%22%231641ef%22%2F%3E%3Cuse%20href%3D%22%23b%22%20y%3D%222%22%20fill%3D%22%2339acff%22%2F%3E%3Cpath%20fill%3D%22url(%23a)%22%20d%3D%22M2%2020Q0%2016%205%2014L29%202Q32%200%2035%202L59%2014Q63%2016%2062%2020V24Q62%2026%2059%2028L35%2041Q32%2043%2029%2041L5%2028Q2%2026%202%2024Z%22%2F%3E%3Cpath%20fill%3D%22white%22%20transform%3D%22translate(12%203)%20scale(1.21%201.04)%22%20d%3D%22M3%208h14v3L9%2021h8v4H3v-3l8-10H3zm15%204h4v1.5C25%2010%2030%2012%2030%2017v8h-4v-7q0-3-2-3t-2%203v7h-4z%22%2F%3E%3C%2Fsvg%3E">
-    <title>Diego Rodríguez Aguilera · Desarrollo web</title>
-    <style>
-:root{
-  color-scheme:light;
-  --fondo:#f6f9ff;--panel:#ffffff;--texto:#101d40;--secundario:#435578;
-  --acento:#194fee;--acento-hover:#123bc6;--borde:#cbd8ef;--suave:#e7efff;
-  --sombra:0 18px 45px rgba(49,58,58,.10)
-}
-html[data-tema="oscuro"]{
-  color-scheme:dark;--fondo:#09142d;--panel:#111f40;--texto:#f4f8ff;--secundario:#b8caea;
-  --acento:#8bb4ff;--acento-hover:#bad4ff;--borde:#314770;--suave:#13274e;
-  --sombra:0 20px 50px rgba(0,0,0,.18)
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Segoe UI",sans-serif;line-height:1.55;transition:background .25s,color .25s}
-a{color:inherit}button,input{font:inherit}
-:focus-visible{outline:3px solid var(--acento);outline-offset:4px}
-.contenedor{width:min(1360px,calc(100% - 64px));margin-inline:auto}
-.solo-lectores{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.progreso{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:30;background:var(--acento);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.cabecera{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--borde);transition:background .25s}
-.cabecera .contenedor{position:relative;min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.marca{display:inline-flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
-.marca img{width:43px;height:43px;object-fit:cover;border-radius:4px;border:1px solid var(--borde);transition:transform .35s}
-.marca:hover img{transform:rotate(-8deg)}
-.marca span{color:var(--acento)}
-.nav-area{display:flex;align-items:center;gap:22px}
-nav{display:flex;flex-wrap:nowrap;gap:8px 20px}
-nav a{font-size:.92rem;text-decoration:none;color:var(--secundario);transition:color .2s}
-nav a:hover,nav a[aria-current="location"],.enlace:hover{color:var(--acento)}
-.tema-boton{border:1px solid var(--borde);border-radius:100px;background:var(--panel);color:var(--texto);padding:7px 12px;cursor:pointer;white-space:nowrap;transition:border-color .2s,transform .2s}
-@media(hover:hover) and (pointer:fine){.tema-boton:hover{border-color:var(--acento);transform:translateY(-2px)}}
-.menu-boton{display:none;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--borde);border-radius:4px;background:var(--panel);color:var(--texto);font-weight:700;cursor:pointer}
-.menu-boton:hover,.menu-boton[aria-expanded="true"]{border-color:var(--acento);color:var(--acento)}
-.menu-icono{width:20px;display:grid;gap:4px}
-.menu-icono i{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
-.menu-boton[aria-expanded="true"] .menu-icono i:first-child{transform:translateY(6px) rotate(45deg)}
-.menu-boton[aria-expanded="true"] .menu-icono i:nth-child(2){opacity:0}
-.menu-boton[aria-expanded="true"] .menu-icono i:last-child{transform:translateY(-6px) rotate(-45deg)}
-.hero{padding:clamp(72px,8vw,118px) 0 70px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);align-items:center;gap:clamp(28px,5vw,86px)}
-.hero-copy{min-width:0}
-.etiqueta,.kicker,.numero,.placa-codigo,.trabajo-tipo,.repo-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.etiqueta{display:flex;align-items:center;gap:13px;color:var(--acento)}
-.etiqueta::before{content:"";width:31px;height:2px;background:currentColor}
-h1,h2,h3,p{margin-top:0}
-h1{max-width:950px;margin:27px 0 24px;font-size:clamp(3.8rem,7.7vw,8.6rem);line-height:.95;letter-spacing:-.075em;font-weight:800}
-h1 span{display:inline-block;color:var(--acento);position:relative}
-h1 span::after{content:"";position:absolute;left:2px;right:3px;bottom:-.045em;height:.035em;background:currentColor;transform:scaleX(0);transform-origin:left;animation:trazo .8s .45s ease-out forwards}
-@keyframes trazo{to{transform:scaleX(1)}}
-.intro{max-width:630px;color:var(--secundario);font-size:clamp(1.09rem,1.5vw,1.28rem);line-height:1.65}
-.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:31px}
-.hero .acciones{flex-wrap:nowrap;gap:8px}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:10px 17px;border:1px solid var(--borde);border-radius:4px;background:transparent;color:var(--texto);font-size:.92rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .22s,color .22s,transform .22s,border-color .22s}
-@media(hover:hover) and (pointer:fine){.boton:hover{border-color:var(--acento);color:var(--acento);transform:translateY(-3px)}}
-.boton:not(.secundario){background:var(--acento);border-color:var(--acento);color:#fff}
-@media(hover:hover) and (pointer:fine){.boton:not(.secundario):hover{background:var(--acento-hover);border-color:var(--acento-hover);color:#fff}}
-html[data-tema="oscuro"] .boton:not(.secundario),html[data-tema="oscuro"] .filtro[aria-pressed="true"]{color:#09142d}
-.hero .boton{padding-inline:11px;font-size:.88rem}
-.hero-visual{margin:0;padding:16px;background:#f6f9ff;border:1px solid #cbd8ef;border-radius:8px;box-shadow:var(--sombra);transform:rotate(-2deg);transition:transform .4s ease,box-shadow .4s ease}
-@media(hover:hover) and (pointer:fine){.hero-visual:hover{transform:rotate(0) translateY(-7px);box-shadow:0 24px 55px rgba(49,58,58,.16)}}
-.placa-codigo{display:flex;justify-content:space-between;align-items:center;margin:0 6px 15px;color:#435578}
-.placa-codigo::after{content:"●";font-size:.6rem;color:#194fee}
-.hero-visual img{display:block;width:100%;height:auto}
-.hero-visual figcaption{border-top:1px solid #cbd8ef;padding-top:13px;margin:8px 6px 0;color:#435578;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
-.cinta{border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
-.cinta .contenedor{min-height:64px;display:flex;align-items:center;gap:18px}
-.cinta strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);white-space:nowrap}
-.cinta span{font-size:.87rem;color:var(--secundario);letter-spacing:.06em}
-section.bloque{padding:clamp(80px,9vw,140px) 0;border-bottom:1px solid var(--borde)}
-.kicker{display:block;color:var(--acento);margin-bottom:20px}
-.dos-columnas{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.5fr);gap:clamp(32px,8vw,130px)}
-h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;margin-bottom:28px}
-.contenido{max-width:740px;color:var(--secundario);font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.7}
-.contenido p{margin-bottom:18px}.contenido p:last-child{margin-bottom:0}
-.lista{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 0;padding:0;list-style:none}
-.lista li{padding:6px 11px;border:1px solid var(--borde);border-radius:3px;color:var(--secundario);font-size:.83rem}
-.trabajos{border-top:1px solid var(--borde)}
-.trabajo{display:grid;grid-template-columns:65px minmax(0,1fr) 130px 36px;gap:20px;align-items:center;min-height:145px;padding:23px 10px 23px 0;border-bottom:1px solid var(--borde);text-decoration:none;transition:padding .25s,background .25s}
-@media(hover:hover) and (pointer:fine){.trabajo:hover{background:var(--suave)}}
-.trabajo .numero{align-self:start;padding-top:11px;color:var(--acento)}
-.trabajo h3{margin:0 0 7px;font-size:clamp(1.5rem,2.4vw,2.65rem);line-height:1.1;letter-spacing:-.045em}
-.trabajo p{margin:0;color:var(--secundario);font-size:.95rem}
-.trabajo-tipo{color:var(--secundario)}
-.trabajo-flecha{font-size:1.5rem;color:var(--acento);transition:transform .25s}
-.trabajo:hover .trabajo-flecha{transform:translate(5px,-5px)}
-.archivo{display:grid;grid-template-columns:minmax(150px,.65fr) minmax(0,1fr);align-items:center;gap:clamp(25px,6vw,90px);padding:clamp(26px,5vw,68px);background:var(--suave);border:1px solid var(--borde)}
-.archivo-marca{font-size:clamp(6rem,11vw,9rem);font-weight:800;line-height:.8;letter-spacing:-.085em;color:var(--acento);opacity:.85}
-.archivo h2{margin-bottom:20px}
-.archivo .contenido{font-size:1.05rem}
-.archivo a.enlace{color:var(--acento);font-weight:700;text-underline-offset:5px}
-.asignaturas-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,70px);border-top:1px solid var(--borde);padding-top:34px}
-.asignaturas-bloque h3,.formacion-bloque h3{margin:0 0 12px;font-size:1.28rem;letter-spacing:-.03em}
-.asignaturas-lista{list-style:none;padding:0;margin:0}
-.asignaturas-lista a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 0;border-bottom:1px solid var(--borde);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35;transition:padding .2s,color .2s}
-@media(hover:hover) and (pointer:fine){.asignaturas-lista a:hover{color:var(--acento)}}
-.asignaturas-lista a span:last-child{color:var(--acento);flex:none;font-weight:700}
-.formacion-bloque{grid-column:1/-1;border-top:1px solid var(--borde);padding-top:30px}
-.formacion-bloque p{color:var(--secundario);font-size:.95rem;max-width:780px}
-.formacion-bloque .asignaturas-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,70px)}
-.repo-nota{color:var(--secundario);max-width:760px}
-.repo-controles{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:32px 0 16px}
-.filtros{display:flex;flex-wrap:wrap;gap:8px}
-.filtro{border:1px solid var(--borde);border-radius:100px;padding:8px 15px;background:transparent;color:var(--texto);cursor:pointer;transition:background .2s,color .2s}
-.filtro[aria-pressed="true"]{border-color:var(--acento);background:var(--acento);color:#fff}
-.buscar{min-width:min(100%,250px);padding:9px 14px;border:1px solid var(--borde);border-radius:3px;background:var(--panel);color:var(--texto)}
-.buscar::placeholder{color:var(--secundario)}
-.resultados{color:var(--secundario);font-size:.85rem;margin:10px 0 28px}
-.sin-resultados{padding:24px;border:1px dashed var(--borde);color:var(--secundario)}
-[hidden]{display:none!important}
-.repos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:35px;border-top:1px solid var(--borde)}
-.repo{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:155px;padding:24px 45px 24px 0;border-bottom:1px solid var(--borde);transition:background .25s,padding .25s}
-@media(hover:hover) and (pointer:fine){.repo:hover{background:var(--suave);padding-left:14px}}
-.repo::after{content:"↗";position:absolute;right:12px;top:28px;color:var(--acento);font-size:1.2rem;transition:transform .25s}
-.repo:hover::after{transform:translate(4px,-4px)}
-.repo h3{margin:0 0 7px;font-size:1.35rem;letter-spacing:-.03em;overflow-wrap:anywhere}
-.repo p{color:var(--secundario);font-size:.92rem;margin:0 0 13px}
-.repo-enlaces{display:flex;flex-wrap:wrap;gap:8px 18px}
-.repo-enlaces a{color:var(--acento);font-size:.89rem;font-weight:700;text-underline-offset:4px}
-.repo-subtitulo{margin:50px 0 12px;font-size:1.35rem}
-.contacto{background:var(--suave);border-bottom:0!important}
-.contacto h2{max-width:780px}.contacto p{max-width:620px;color:var(--secundario);font-size:1.12rem}
-.pie{border-top:1px solid var(--borde);padding:30px 0;color:var(--secundario);font-size:.88rem}
-.pie .contenedor{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.enlace{text-underline-offset:4px}
-.subir{position:fixed;right:22px;bottom:22px;z-index:19;width:48px;height:48px;border:1px solid var(--borde);border-radius:50%;background:var(--panel);color:var(--acento);font-size:1.3rem;cursor:pointer;box-shadow:var(--sombra);transition:transform .2s}
-@media(hover:hover) and (pointer:fine){.subir:hover{transform:translateY(-4px)}}
-.js .revelar{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-.js .revelar.visible{opacity:1;transform:none}
-@media(hover:hover) and (pointer:fine){.js .trabajo.revelar.visible:hover{transform:translateX(0)}}
-.js .hero-visual.revelar.visible{transform:rotate(-2deg)}
-@media(hover:hover) and (pointer:fine){.js .hero-visual.revelar.visible:hover{transform:rotate(0) translateY(-7px)}}
-@media(max-width:1100px){.hero-grid{grid-template-columns:1fr}.hero-visual{width:min(100%,560px)}}
-@media(max-width:980px){
-  html{scroll-padding-top:82px}
-  .cabecera .contenedor{min-height:70px;gap:12px;flex-wrap:wrap}
-  .js .menu-boton{display:inline-flex}
-  .nav-area{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-bottom:14px}
-  .nav-area nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
-  .nav-area nav a{display:block;padding:12px 8px;border-bottom:1px solid var(--borde);font-size:1rem}
-  .tema-boton{align-self:flex-start;border-radius:4px;min-height:42px}
-  .js .nav-area{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;width:auto;padding:10px 20px 20px;background:var(--panel);border:1px solid var(--borde);border-top:0;box-shadow:var(--sombra)}
-  .js .cabecera[data-menu-abierto] .nav-area{display:flex}
-  .js .nav-area nav{grid-template-columns:1fr}
-  .js .tema-boton{align-self:stretch}
-}
-@media(max-width:900px){.dos-columnas{grid-template-columns:1fr;gap:20px}}
-@media(max-width:760px){.contenedor{width:calc(100% - 32px)}.hero{padding:68px 0 60px}.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.cinta .contenedor{align-items:flex-start;flex-direction:column;justify-content:center;gap:3px;padding:13px 0}.trabajo{grid-template-columns:40px minmax(0,1fr) 25px;gap:12px;min-height:135px}.trabajo-tipo{display:none}.archivo{grid-template-columns:1fr}.archivo-marca{font-size:min(23vw,7rem)}.asignaturas-grid,.formacion-bloque .asignaturas-lista{grid-template-columns:1fr}.repos-grid{grid-template-columns:1fr}section.bloque{padding:75px 0}}
-@media(max-width:520px){.hero-visual{transform:none}.js .hero-visual.revelar.visible{transform:none}.hero-visual figcaption{font-size:.65rem}h1{font-size:clamp(3.5rem,15vw,5.7rem)}.marca{font-size:1rem}.marca img{width:40px;height:40px}.repo-controles{align-items:stretch}.buscar{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .revelar{opacity:1;transform:none}}
-
-/* Currículo */
-.cv-entrada{max-width:760px;color:var(--secundario);font-size:1.12rem;margin-bottom:34px}
-.cv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:start}
-.cv-col h3,.cv-cursos h3{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 15px}
-.cv-lista{border-top:1px solid var(--borde)}
-.cv-item{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--borde)}
-.cv-fecha{color:var(--acento);font-size:.87rem;font-weight:700}
-.cv-item h4{font-size:1.07rem;line-height:1.3;margin:0 0 4px;letter-spacing:-.02em}
-.cv-item p{margin:0;color:var(--secundario);font-size:.93rem}
-.cv-item small{display:block;color:var(--secundario);margin-top:5px;font-size:.84rem}
-.cv-cursos{margin-top:55px}
-.cv-cursos>p{color:var(--secundario);max-width:760px}
-.cv-desplegables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin:22px 0 24px}
-.cv-desplegables details{border:1px solid var(--borde);background:var(--panel);border-radius:4px;min-width:0}
-.cv-desplegables summary{cursor:pointer;list-style:none;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
-.cv-desplegables summary::-webkit-details-marker{display:none}
-.cv-desplegables summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--acento)}
-.cv-desplegables details[open] summary::after{content:"−"}
-.cv-desplegables summary span{color:var(--secundario);font-weight:400;font-size:.83rem;white-space:nowrap}
-.cv-desplegables ul{list-style:none;padding:0 20px 13px;margin:0}
-.cv-desplegables li{border-top:1px solid var(--borde);padding:11px 0}
-.cv-desplegables li strong{display:block;font-size:.94rem;line-height:1.35}
-.cv-desplegables li small{display:block;color:var(--secundario);font-size:.82rem;margin-top:3px}
-.cv-desplegables li a{color:var(--acento);text-underline-offset:3px}
-.cv-pie{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:760px){.cv-grid,.cv-desplegables{grid-template-columns:1fr}.cv-item{grid-template-columns:68px minmax(0,1fr);gap:12px}.cv-cursos{margin-top:40px}}
-    .art{background:radial-gradient(#bacbea 1px,transparent 1.2px) center/19px 19px;mask-image:radial-gradient(ellipse,#000 62%,transparent 75%);border:0;padding:0;width:110%;margin-left:-5%;cursor:pointer;touch-action:manipulation}.art svg{display:block;width:100%}.art:focus-visible{mask-image:none}
-a,.layer{transition:transform 160ms var(--ease-out),opacity 160ms ease}.layer{transition-duration:250ms}.art[aria-pressed=true] .top{transform:translateY(-30px)}.art[aria-pressed=true] .base{transform:translateY(30px)}
-@starting-style{.layer{opacity:0}}
-@media(prefers-reduced-motion:reduce){a:active:not(:focus-visible),.art[aria-pressed] .layer,.art[aria-pressed]:hover .layer{transform:none}.art[aria-pressed=true] .top{opacity:.55}}
-
-:root{--ease-out:cubic-bezier(.23,1,.32,1)}
-.contenedor{width:min(86%,1160px)}
-.marca b{background:#194fee;color:white;padding:2px 8px;border-radius:9px;letter-spacing:-2px;font-size:21px}
-.marca span{color:var(--texto);font-size:20px}
-nav a{font-weight:600;color:var(--texto)}
-.hero{padding:4vw 0}.hero-grid{grid-template-columns:52% 48%;gap:0}
-h1{font-size:clamp(72px,8.2vw,112px);font-weight:700;letter-spacing:-.065em;line-height:.98;margin:0}
-.intro{font-size:clamp(18px,1.52vw,22px);margin:26px 0 30px;max-width:39ch;line-height:1.55}
-.actions,.redes{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.actions a,.redes a{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;gap:9px;min-height:44px}
-.actions .primary{background:var(--acento);color:var(--fondo);padding:0 23px;border-radius:12px;min-height:52px;gap:16px}
-.redes{margin-top:12px;font-size:14px;color:var(--secundario);gap:18px}
-.boton,.menu-boton,.buscar{border-radius:11px}
-section.bloque{padding:clamp(52px,6vw,90px) 0}
-h2{font-size:clamp(36px,4vw,54px)}
-.kicker,.cinta strong,.trabajo-tipo{text-transform:none;letter-spacing:0;font-size:15px}
-.trabajo{grid-template-columns:1fr 32px;min-height:100px}
-.trabajo>div{display:grid;grid-template-columns:33% 1fr;align-items:center;gap:14px}
-.trabajo h3{font-size:26px;margin:0}.trabajo-tipo{display:none}
-.repo h3,.cv-item,.contacto p{overflow-wrap:anywhere}
-.repo-enlaces a{display:inline-flex;align-items:center;min-height:44px}
-.filtro{min-height:44px}
-html[data-tema=oscuro] .art{background:radial-gradient(#314770 1px,transparent 1.2px) center/19px 19px}
-@media(hover:hover) and (pointer:fine){.art[aria-pressed=false]:hover .top{transform:translateY(-10px)}.redes a:hover,.cv:hover,.trabajo:hover h3{color:var(--acento)}.primary:hover{opacity:.9}}
-@media(prefers-reduced-motion:no-preference){button:not(.art):active:not(:focus-visible),.actions a:active:not(:focus-visible){transform:scale(.97)}button:not(.art){transition:transform 160ms var(--ease-out)}}
-@media(prefers-reduced-motion:reduce){.art[aria-pressed]:hover .layer{transform:none!important}.art .layer{transition:opacity 160ms ease!important}}
-@media(max-width:1100px){.contenedor{width:93%}nav{gap:12px}}
-@media(max-width:780px){.contenedor{width:89%}.hero-grid{grid-template-columns:100%}.hero{padding:36px 0 18px}h1{font-size:16vw}.intro{margin:18px 0 22px}.art{max-width:420px;justify-self:center;margin:0}.actions{gap:14px;font-size:14px}.actions .primary{padding:0 14px;gap:6px}.redes{gap:4px 14px;font-size:13px}.trabajo>div{display:block}.trabajo h3{margin-bottom:10px}.trabajo{align-items:start}.repo{padding-right:25px}.repo::after{right:0}.repo-enlaces{gap:0 14px}.repo-enlaces a{font-size:14px}.filtro{padding:7px 10px;font-size:14px}.subir{bottom:10px;right:6px;width:42px;height:42px}}
-
-@media(hover:hover) and (pointer:fine){.filtro:hover{border-color:var(--acento)}}
-@media(max-width:780px){.archivo,.asignaturas-grid,.formacion-bloque .asignaturas-lista{grid-template-columns:minmax(0,1fr)}.archivo{padding:22px;border-radius:16px}.archivo-marca{font-size:min(23vw,7rem)}.archivo h2{font-size:clamp(29px,8vw,40px)}.buscar{width:100%}.repo-enlaces{padding-right:10px}}
-@media(min-width:781px){.archivo{border-radius:24px}}
-.art:focus-visible .layer{transition:none}
-.art:focus-visible{outline-offset:-5px}
-.art[aria-pressed=true]:focus-visible .top{transform:translateY(-30px)}
-@media(prefers-reduced-motion:reduce){.art[aria-pressed=true]:focus-visible .top{transform:none}}
-</style>
-  </head>
-  <body>
-    <div class="progreso" aria-hidden="true"></div>
-    <header class="cabecera">
-      <div class="contenedor">
-        <a class="marca" href="#inicio" aria-label="Zinck Murcia, ir al inicio"><b>Zn</b><span>zinckmurcia</span></a>
-        <button class="menu-boton" type="button" id="menu-boton" aria-controls="navegacion-sitio" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="menu-icono" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-etiqueta">Menú</span></button>
-        <div class="nav-area" id="navegacion-sitio"><nav aria-label="Navegación principal">
-          <a href="#lo-que-hago">Proyectos</a><a href="#sobre-mi">Sobre mí</a>
-          <a href="#curriculo">Currículo</a>
-          
-          <a href="#apuntes">Apuntes</a>
-          <a href="#repositorios">Repositorios</a>
-          <a href="#contacto">Contacto</a>
-        </nav><button class="tema-boton" type="button" id="tema-boton" aria-label="Cambiar al tema oscuro">☾ Tema</button></div>
-      </div>
-    </header>
-
-    <main id="inicio">
-      <div class="hero">
-        <div class="contenedor hero-grid">
-          <div class="hero-copy">
-            <h1>Diego<br>Rodríguez</h1><p class="intro">Estudio segundo de DAW en Murcia. Desarrollo aplicaciones web y trabajo con datos en Python y SQL.</p><div class="actions"><a class="primary" href="#lo-que-hago">Ver proyectos <span>↓</span></a><a class="cv" href="https://zinckmurcia.github.io/Diego_Rodriguez_CV.pdf"><svg width="17" height="20" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1H11L16 6V20H2Z M11 1V6H16M5 11H13M5 15H11"/></svg>Ver CV (PDF)</a></div><div class="redes"><a href="#repositorios">Repositorios</a><a href="https://github.com/zinckmurcia">GitHub ↗</a><a href="https://www.linkedin.com/in/diegoarodriguezaguilera/">LinkedIn ↗</a><a href="#apuntes">Apuntes</a></div></div>
-<button class="art" aria-label="Separar capas de zinc" title="Pulsa para separar o juntar las capas" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='false')">
-<svg viewBox="0 0 560 500" aria-hidden="true">
-<defs>
-<linearGradient id="side"><stop stop-color="#1141ff"/><stop offset=".04" stop-color="#95edff"/><stop offset=".11" stop-color="#377eff"/><stop offset=".46" stop-color="#0726dc"/><stop offset=".5" stop-color="#5abaff"/><stop offset=".54" stop-color="#0024ad"/><stop offset=".94" stop-color="#205eff"/><stop offset="1" stop-color="#93faff"/></linearGradient>
-<linearGradient id="face" x2=".8" y2="1"><stop stop-color="#b3fbff"/><stop offset=".42" stop-color="#377dff"/><stop offset=".8" stop-color="#0828ee"/><stop offset="1" stop-color="#659cff"/></linearGradient>
-<path id="tile" d="M60 0 Q60 -8 75 -16L260 -112Q280 -122 300 -112L485 -16Q515 0 485 16L300 112Q280 122 260 112L75 16Q60 8 60 0Z"/>
-<g id="chip"><path fill="url(#side)" d="M60 0V26Q60 34 75 42L260 138Q280 148 300 138L485 42Q500 34 500 26V0Z"/><use href="#tile" fill="url(#face)" stroke="#d3faff" stroke-width="2"/><use href="#tile" transform="translate(14 0) scale(.95)" fill="none" stroke="white" opacity=".48"/></g>
-<filter id="blur" x="-60%" width="220%" y="-100%" height="300%"><feGaussianBlur stdDeviation="17"/></filter></defs>
-<ellipse cx="282" cy="370" rx="158" ry="49" fill="#2045ed" opacity=".27" filter="url(#blur)"/>
-<g transform="translate(0 313)"><g class="layer base"><use href="#chip"/></g></g>
-<g transform="translate(0 238)"><g class="layer" opacity=".79"><use href="#chip"/><use href="#tile" fill="#90faff" opacity=".55"/></g></g>
-<g transform="translate(0 163)"><g class="layer top"><use href="#chip"/><g transform="matrix(.92 .48 -.92 .48 280 0)" fill="white" font-family="Arial" font-weight="bold"><text x="-91" y="-62" font-size="26">30</text><text x="-80" y="41" letter-spacing="-10" font-size="130">Zn</text><text x="44" y="90" font-size="18">DAW</text></g></g></g>
-</svg></button>
-        </div>
-      </div>
-      <div class="cinta" aria-label="Tecnologías que estoy aprendiendo"><div class="contenedor"><strong>En mi mesa</strong><span>HTML · CSS · JavaScript · PHP · SQL · Python · Java&nbsp;·&nbsp;Git</span></div></div>
-
-      <section class="bloque" id="lo-que-hago" aria-labelledby="titulo-lo-que-hago">
-        <div class="contenedor">
-          
-          <h2 id="titulo-lo-que-hago">Proyectos</h2>
-          <div class="trabajos">
-            <a class="trabajo" href="https://github.com/zinckmurcia/apuntes-daw/tree/main/Formacion-complementaria/AC-2022-2209/proyecto-final">
-              <div><h3>Quirino Vallejera</h3><p>Proyecto final de formación: gestión de un taller ficticio con Python, Tkinter y SQLite.</p></div><span class="trabajo-tipo">Python · SQLite</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
-            </a>
-<a class="trabajo" href="https://github.com/zinckmurcia/apuntes-daw">
-              <div><h3>Apuntes DAW</h3><p>Ejercicios, resúmenes y materiales propios que he ido ordenando por asignatura.</p></div><span class="trabajo-tipo">Estudio · Código</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
-            </a>
-<a class="trabajo" href="https://zinckmurcia.github.io/">
-              <div><h3>Esta web</h3><p>Mi espacio para presentarme, reunir mis trabajos y poner en práctica diseño e interacción.</p></div><span class="trabajo-tipo">HTML · CSS · JS</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-<section class="bloque" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
-        <div class="contenedor dos-columnas">
-          <div><span class="kicker">Sobre mí</span><h2 id="titulo-sobre-mi">Del trato con personas al código.</h2></div>
-          <div class="contenido">
-            <p>Estoy cursando Desarrollo de Aplicaciones Web en el IES José Planes. Antes estudié programación de sistemas, desarrollo web y sistemas microinformáticos.</p>
-            <p>Vengo de coordinar equipos y resolver problemas del día a día. Eso me ha enseñado a escuchar, organizar el trabajo y buscar soluciones prácticas. Ahora aplico esa experiencia a lo que hago en la web.</p>
-            <ul class="lista" aria-label="Áreas de trabajo"><li>Desarrollo web</li><li>Bases de datos</li><li>Python</li><li>Trabajo en equipo</li></ul>
-          </div>
-        </div>
-      </section>
-<section class="bloque" id="curriculo" aria-labelledby="titulo-curriculo">
-        <div class="contenedor">
-          <span class="kicker">Currículo</span>
-          <h2 id="titulo-curriculo">Lo que he estudiado.</h2>
-          <p class="cv-entrada">Ahora estoy centrado en el desarrollo web. Antes he pasado por programación, sistemas y muchos años de trabajo con personas. Aquí puedes recorrer mi formación y los cursos que he hecho.</p>
-          <div class="cv-grid">
-            <div class="cv-col">
-              <h3>Estudios y formación</h3>
-              <div class="cv-lista">
-                <article class="cv-item"><span class="cv-fecha">2025—27</span><div><h4>Desarrollo de Aplicaciones Web</h4><p>Grado Superior · IES José Planes, Murcia</p><small>En curso; segundo año.</small></div></article>
-                <article class="cv-item" id="formacion-web"><span class="cv-fecha">2024—25</span><div><h4>Desarrollo de Aplicaciones con Tecnologías Web</h4><p>IFCD0210 · Defoin · 590 horas</p><small>Programación en cliente y servidor, bases de datos e implantación.</small></div></article>
-                <article class="cv-item"><span class="cv-fecha">2023—24</span><div><h4>Programación de Sistemas Informáticos</h4><p>IFCT0609 · Ares-Infer · 590 horas</p><small>Python, software y servicios informáticos.</small></div></article>
-                <article class="cv-item" id="formacion-micro"><span class="cv-fecha">2023</span><div><h4>Sistemas Microinformáticos</h4><p>IFCT0209 · Grupo Método · 600 horas</p><small>Instalación, configuración y mantenimiento de equipos y redes.</small></div></article>
-                <article class="cv-item" id="formacion-imagen"><span class="cv-fecha">2011</span><div><h4>Preparador de Imagen</h4><p>Formato Formación · 550 horas</p><small>Photoshop, Illustrator, InDesign y QuarkXPress.</small></div></article>
-              </div>
-            </div>
-            <div class="cv-col">
-              <h3>Experiencia</h3>
-              <div class="cv-lista">
-                <article class="cv-item"><span class="cv-fecha">2011—23</span><div><h4>Responsable de tienda</h4><p>Juguetería Poly</p><small>Coordinación de equipos, organización y atención al público.</small></div></article>
-                <article class="cv-item"><span class="cv-fecha">2008—10</span><div><h4>Administración de personal</h4><p>Obras y Sistemas Risueño / Global Risueño</p><small>Gestión administrativa y recursos humanos.</small></div></article>
-                <article class="cv-item"><span class="cv-fecha">2004—08</span><div><h4>Gestión de cafetería</h4><p>El Bosque Animado</p><small>Organización del negocio y trato con clientes.</small></div></article>
-              </div>
-            </div>
-          </div>
-          <div class="cv-cursos">
-            <h3>Cursos y certificados</h3>
-            <p>He agrupado los cursos por temas para que encuentres rápido lo que te interese. Los que tienen una credencial pública enlazan directamente con ella; el resto se puede consultar en mi LinkedIn.</p>
-            <div class="cv-desplegables">
-              <details><summary>Desarrollo y tecnología <span>7 cursos</span></summary><ul>
-                <li><strong><a href="https://openwebinars.net/certificacion/qPPcXs4K" target="_blank" rel="noopener noreferrer">Administración de Base de Datos SQL ↗</a></strong><small>OpenWebinars · 2026 · Credencial</small></li>
-                <li><strong>Introducción a la inteligencia artificial (IFCT117)</strong><small>Defoin · 2025</small></li>
-                <li><strong><a href="https://skillshop.exceedlms.com/student/award/NQaG9XeUeR6j4bK4iCcdShC3" target="_blank" rel="noopener noreferrer">Introducción al desarrollo web: HTML y CSS (2/2) ↗</a></strong><small>Google · 2025 · Credencial</small></li>
-                <li><strong><a href="https://skillshop.exceedlms.com/student/award/6u53BjUb2S5a5Y6PyznZRGbp" target="_blank" rel="noopener noreferrer">Introducción al desarrollo web: HTML y CSS (1/2) ↗</a></strong><small>Google · 2024 · Credencial</small></li>
-                <li><strong><a href="https://www.coursera.org/account/accomplishments/records/4CE2KLBQ2SY9" target="_blank" rel="noopener noreferrer">Construye un sitio web con WordPress ↗</a></strong><small>Coursera Project Network · 2024 · Credencial</small></li>
-                <li><strong>Programación de dispositivos móviles (IFC083PO, 150 h)</strong><small>Grupo Método · 2019</small></li>
-                <li><strong>Cloud Computing (30 h)</strong><small>Grupo Método · 2015</small></li>
-              </ul></details>
-              <details><summary>Equipos y gestión <span>8 cursos</span></summary><ul>
-                <li><strong>Mando intermedio 4.0 (37 h)</strong><small>Grupo Método · 2022</small></li>
-                <li><strong>Prevención del acoso psicológico laboral (40 h)</strong><small>Grupo Método · 2022</small></li>
-                <li><strong>Atención al cliente y calidad del servicio (25 h)</strong><small>Grupo Método · 2022</small></li>
-                <li><strong>Dirección de equipos y coaching (25 h)</strong><small>Grupo Método · 2022</small></li>
-                <li><strong>Diseño, seguimiento y evaluación de proyectos (40 h)</strong><small>Grupo Método · 2020</small></li>
-                <li><strong>Dirección de personas y desarrollo de talento (40 h)</strong><small>Grupo Método · 2020</small></li>
-                <li><strong>Análisis de problemas y toma de decisiones (30 h)</strong><small>Grupo Método · 2020</small></li>
-                <li><strong>Dirección de equipos y coaching (ADG67PO, 25 h)</strong><small>Grupo Método · 2020</small></li>
-              </ul></details>
-              <details><summary>Comunicación y ventas <span>9 cursos</span></summary><ul>
-                <li><strong>Twitter para el negocio</strong><small>Defoin · 2025</small></li>
-                <li><strong>WhatsApp Business para mejorar la comunicación con los clientes</strong><small>Defoin · 2025</small></li>
-                <li><strong>TikTok para empresas</strong><small>Defoin · 2025</small></li>
-                <li><strong>Gestión de ventas, marketing directo y redes sociales (COMT040PO, 100 h)</strong><small>Grupo Método · 2021</small></li>
-                <li><strong>Marketing de destinos turísticos en internet (50 h)</strong><small>Grupo Método · 2019</small></li>
-                <li><strong>Comercio electrónico (30 h)</strong><small>Grupo Método · 2016</small></li>
-                <li><strong>Personal shopper (20 h)</strong><small>Grupo Método · 2016</small></li>
-                <li><strong>Programa avanzado de marketing y ventas (210 h)</strong><small>Grupo Método · 2014</small></li>
-                <li><strong>Técnicas de ventas (120 h)</strong><small>Grupo Método · 2014</small></li>
-              </ul></details>
-              <details><summary>Herramientas de oficina <span>1 curso</span></summary><ul>
-                <li><strong>Ofimática: aplicaciones informáticas de gestión (ADGG057PO, 50 h)</strong><small>Grupo Método · 2020</small></li>
-              </ul></details>
-            </div>
-            <div class="cv-pie">
-              <a class="boton" href="https://zinckmurcia.github.io/Diego_Rodriguez_CV.pdf">Ver currículo en PDF</a>
-              <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/details/certifications/">Ver todos los cursos en LinkedIn ↗</a>
-              <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/details/education/">Ver estudios en LinkedIn ↗</a>
-            </div>
-          </div>
-        </div>
-      </section>
-<section class="bloque" id="apuntes" aria-labelledby="titulo-apuntes">
-        <div class="contenedor archivo">
-          <div class="archivo-marca" aria-hidden="true">DAW</div>
-          <div><span class="kicker">Apuntes DAW</span><h2 id="titulo-apuntes">Aprender y compartir.</h2>
-            <div class="contenido"><p>He ordenado mis apuntes y ejercicios de primero y segundo de DAW por asignatura. Hay código, entregas, resúmenes para examen y guías que he preparado para estudiar.</p>
-            <p>Los materiales de clase que no puedo redistribuir aparecen señalados en el inventario del repositorio.</p>
-            <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver todo el repositorio ↗</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip">Descargar ZIP ↗</a></p></div>
-          </div>
-          <div class="asignaturas-grid">
-            <div class="asignaturas-bloque"><h3>Primero de DAW</h3><ul class="asignaturas-lista">
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Bases-de-Datos">Bases de Datos <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Digitalizacion">Digitalización <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Entornos-de-Desarrollo">Entornos de Desarrollo <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/IPE-I">IPE I <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Ingles">Inglés <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Lenguajes-de-Marcas">Lenguajes de Marcas <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Programacion">Programación <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Sistemas-Informaticos">Sistemas Informáticos <span aria-hidden="true">↗</span></a></li>
-            </ul></div>
-            <div class="asignaturas-bloque"><h3>Segundo de DAW</h3><ul class="asignaturas-lista">
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Desarrollo-Web-Cliente">Desarrollo Web en Entorno Cliente <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Desarrollo-Web-Servidor">Desarrollo Web en Entorno Servidor <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Despliegue-de-Aplicaciones-Web">Despliegue de Aplicaciones Web <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Diseno-Interfaces-Web">Diseño de Interfaces Web <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Fundamentos-IA">Fundamentos de IA <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/IPE-II">IPE II <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Proyecto-Intermodular">Proyecto Intermodular <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Sostenibilidad">Sostenibilidad <span aria-hidden="true">↗</span></a></li>
-            </ul></div>
-          </div>
-          <div class="formacion-bloque"><h3>Otras formaciones</h3>
-            <p>También he estudiado fuera del ciclo. La formación de Python tiene ejercicios y proyecto final en GitHub; los demás enlaces llevan a la ficha de cada estudio en mi currículo.</p>
-            <ul class="asignaturas-lista">
-              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/Formacion-complementaria/AC-2022-2209">Programación de Sistemas Informáticos · materiales <span aria-hidden="true">↗</span></a></li>
-              <li><a href="#formacion-web">Desarrollo con Tecnologías Web · ficha <span aria-hidden="true">↓</span></a></li>
-              <li><a href="#formacion-micro">Sistemas Microinformáticos · ficha <span aria-hidden="true">↓</span></a></li>
-              <li><a href="#formacion-imagen">Preparador de Imagen · ficha <span aria-hidden="true">↓</span></a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-<section class="bloque" id="repositorios" aria-labelledby="titulo-repositorios">
-        <div class="contenedor">
-          <h2 id="titulo-repositorios">Repositorios</h2>
-          <p class="repo-nota">Puedes ver el contenido en GitHub o descargar una copia en ZIP. Los apuntes incluyen archivos para estudiar; algunos repositorios son ejercicios y pruebas.</p>
-          <div class="repo-controles" id="repo-controles"><div class="filtros" role="group" aria-label="Filtrar repositorios"><button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" class="filtro" data-filtro="propios" aria-pressed="false">Mis repositorios</button><button type="button" class="filtro" data-filtro="otros" aria-pressed="false">De otros autores</button></div><label class="solo-lectores" for="buscar-repos">Buscar repositorios</label><input id="buscar-repos" class="buscar" type="search" placeholder="Buscar repositorios…" autocomplete="off"></div><p class="resultados" id="resultado-repos" role="status" aria-live="polite"></p><p id="sin-resultados" class="sin-resultados" hidden>No hay repositorios que coincidan. Prueba otra búsqueda.</p>
-          <div class="repo-seccion" data-grupo="propios"><div class="repos-grid">
-            <article class="repo">
-              <h3>apuntes-daw</h3>
-              <p>Apuntes y ejercicios de DAW, organizados por asignatura.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/apuntes-daw">Ver repositorio</a><a href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip" aria-label="Descargar apuntes-daw en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>zinckmurcia.github.io</h3>
-              <p>El código de esta web y mi currículo en PDF.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/zinckmurcia.github.io">Ver repositorio</a><a href="https://github.com/zinckmurcia/zinckmurcia.github.io/archive/refs/heads/main.zip" aria-label="Descargar zinckmurcia.github.io en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>curriculum</h3>
-              <p>Archivos del repositorio de currículo.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/curriculum">Ver repositorio</a><a href="https://github.com/zinckmurcia/curriculum/archive/refs/heads/main.zip" aria-label="Descargar curriculum en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>django_primera</h3>
-              <p>Primeros ejercicios con Django.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/django_primera">Ver repositorio</a><a href="https://github.com/zinckmurcia/django_primera/archive/refs/heads/main.zip" aria-label="Descargar django_primera en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>GranjaDeAnimales</h3>
-              <p>Ejercicio de Entornos de Desarrollo con Java.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/GranjaDeAnimales">Ver repositorio</a><a href="https://github.com/zinckmurcia/GranjaDeAnimales/archive/refs/heads/master.zip" aria-label="Descargar GranjaDeAnimales en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>GranjaDeAnimales2</h3>
-              <p>Versión de la granja creada con NetBeans.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/GranjaDeAnimales2">Ver repositorio</a><a href="https://github.com/zinckmurcia/GranjaDeAnimales2/archive/refs/heads/master.zip" aria-label="Descargar GranjaDeAnimales2 en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>zinckmurcia</h3>
-              <p>Archivos del perfil de GitHub.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/zinckmurcia">Ver repositorio</a><a href="https://github.com/zinckmurcia/zinckmurcia/archive/refs/heads/main.zip" aria-label="Descargar zinckmurcia en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>mirepositorio</h3>
-              <p>Repositorio de pruebas.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/mirepositorio">Ver repositorio</a><a href="https://github.com/zinckmurcia/mirepositorio/archive/refs/heads/main.zip" aria-label="Descargar mirepositorio en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>tienda</h3>
-              <p>Pruebas del proyecto Tienda.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/tienda">Ver repositorio</a><a href="https://github.com/zinckmurcia/tienda/archive/refs/heads/main.zip" aria-label="Descargar tienda en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>IA aplicada al marketing digital</h3>
-              <p>Actividades y temas sobre marketing digital, comercio online y usos de la inteligencia artificial.</p>
-              <div class="repo-enlaces">
-              <a href="https://github.com/zinckmurcia/ia-marketing-digital">Ver repositorio</a>
-              <a href="https://github.com/zinckmurcia/ia-marketing-digital/archive/refs/heads/main.zip" aria-label="Descargar actividades de IA y marketing en ZIP">Descargar ZIP</a>
-              </div>
-            </article>
-          </div>
-          </div><div class="repo-seccion" data-grupo="otros"><h3 class="repo-subtitulo">Proyectos de otros autores que tengo en mi GitHub</h3>
-          <p class="repo-nota">Estos dos repositorios son copias (forks) para aprender. El trabajo original pertenece a sus autores.</p>
-          <div class="repos-grid">
-            <article class="repo">
-              <h3>30-Days-Of-Python</h3>
-              <p>Copia de un proyecto de aprendizaje de Python de otro autor.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/30-Days-Of-Python">Ver repositorio</a><a href="https://github.com/zinckmurcia/30-Days-Of-Python/archive/refs/heads/master.zip" aria-label="Descargar 30-Days-Of-Python en ZIP">Descargar ZIP</a></div>
-            </article>
-            <article class="repo">
-              <h3>gymfitness</h3>
-              <p>Copia de un tema de WordPress de otro autor.</p>
-              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/gymfitness">Ver repositorio</a><a href="https://github.com/zinckmurcia/gymfitness/archive/refs/heads/master.zip" aria-label="Descargar gymfitness en ZIP">Descargar ZIP</a></div>
-            </article>
-            
-          </div>
-          </div><div id="repos-vacios"><h3 class="repo-subtitulo">Repositorios vacíos</h3>
-          <p class="repo-nota">Todavía no tienen archivos para descargar: <a class="enlace" href="https://github.com/zinckmurcia/proyecto101">proyecto101</a> y <a class="enlace" href="https://github.com/zinckmurcia/curso_web">curso_web</a>.</p></div>
-        </div>
-      </section>
-<section class="bloque contacto" id="contacto" aria-labelledby="titulo-contacto">
-        <div class="contenedor">
-          <h2 id="titulo-contacto">¿Hablamos?</h2>
-          <p>Si quieres hablar conmigo sobre mi perfil o mi formación, puedes escribirme a <a class="enlace" href="mailto:zinckmurcia@hotmail.com">zinckmurcia@hotmail.com</a>. También estoy en LinkedIn y puedes ver mis repositorios de GitHub.</p>
-          <div class="acciones">
-            <a class="boton" href="mailto:zinckmurcia@hotmail.com">Enviar correo</a>
-            <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Contactar por LinkedIn</a>
-            <a class="boton secundario" href="https://github.com/zinckmurcia?tab=repositories">Ver repositorios</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <button class="subir" type="button" id="subir" aria-label="Volver arriba" hidden>↑</button>
-    <footer class="pie">
-      <div class="contenedor">
-        <span>Diego Alfonso Rodríguez Aguilera · Murcia</span>
-        <a class="enlace" href="#inicio">Volver arriba ↑</a>
-      </div>
-    </footer>
-    <script>
-      (() => {
-        document.documentElement.classList.add('js');
-        const root = document.documentElement;
-        const temaBoton = document.getElementById('tema-boton');
-        try { if (localStorage.getItem('zinck-tema') === 'oscuro') root.dataset.tema = 'oscuro'; } catch (_) {}
-        function actualizarBotonTema() {
-          const oscuro = root.dataset.tema === 'oscuro';
-          document.querySelector('meta[name=theme-color]').content = oscuro ? '#09142d' : '#f6f9ff';
-          temaBoton.textContent = oscuro ? '☀ Tema' : '☾ Tema';
-          temaBoton.setAttribute('aria-label', oscuro ? 'Cambiar al tema claro' : 'Cambiar al tema oscuro');
-        }
-        actualizarBotonTema();
-        temaBoton.addEventListener('click', () => {
-          root.dataset.tema = root.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
-          try { localStorage.setItem('zinck-tema', root.dataset.tema); } catch (_) {}
-          actualizarBotonTema();
-        });
-
-        const cabecera = document.querySelector('.cabecera');
-        const menuBoton = document.getElementById('menu-boton');
-        const menuEtiqueta = menuBoton.querySelector('.menu-etiqueta');
-        const navArea = document.getElementById('navegacion-sitio');
-        const menuCompacto = matchMedia('(max-width:980px)');
-        function cerrarMenu(devolverFoco = false) {
-          cabecera.removeAttribute('data-menu-abierto');
-          menuBoton.setAttribute('aria-expanded', 'false');
-          menuBoton.setAttribute('aria-label', 'Abrir menú de navegación');
-          menuEtiqueta.textContent = 'Menú';
-          if (devolverFoco) menuBoton.focus();
-        }
-        menuBoton.addEventListener('click', () => {
-          if (menuBoton.getAttribute('aria-expanded') === 'true') {
-            cerrarMenu();
-          } else {
-            cabecera.setAttribute('data-menu-abierto', '');
-            menuBoton.setAttribute('aria-expanded', 'true');
-            menuBoton.setAttribute('aria-label', 'Cerrar menú de navegación');
-            menuEtiqueta.textContent = 'Cerrar';
-          }
-        });
-        navArea.querySelectorAll('nav a').forEach(enlace => enlace.addEventListener('click', () => cerrarMenu()));
-        document.addEventListener('keydown', evento => {
-          if (evento.key === 'Escape' && menuBoton.getAttribute('aria-expanded') === 'true') cerrarMenu(true);
-        });
-        document.addEventListener('click', evento => {
-          if (!cabecera.contains(evento.target) && menuBoton.getAttribute('aria-expanded') === 'true') cerrarMenu();
-        });
-        menuCompacto.addEventListener('change', () => cerrarMenu());
-
-        const grupos = [...document.querySelectorAll('.repo-seccion')];
-        const botones = [...document.querySelectorAll('.filtro')];
-        const busqueda = document.getElementById('buscar-repos');
-        const estado = document.getElementById('resultado-repos');
-        const vacio = document.getElementById('sin-resultados');
-        const vacios = document.getElementById('repos-vacios');
-        let filtro = 'todos';
-        function actualizarRepositorios() {
-          const termino = busqueda.value.trim().toLocaleLowerCase('es');
-          let visibles = 0;
-          for (const grupo of grupos) {
-            let visiblesGrupo = 0;
-            for (const tarjeta of grupo.querySelectorAll('.repo')) {
-              const coincide = (filtro === 'todos' || filtro === grupo.dataset.grupo) &&
-                tarjeta.textContent.toLocaleLowerCase('es').includes(termino);
-              tarjeta.hidden = !coincide;
-              if (coincide) { visibles++; visiblesGrupo++; }
-            }
-            grupo.hidden = visiblesGrupo === 0;
-          }
-          vacio.hidden = visibles !== 0;
-          vacios.hidden = filtro === 'otros' || termino.length > 0;
-          estado.textContent = visibles + (visibles === 1 ? ' repositorio encontrado' : ' repositorios encontrados');
-        }
-        botones.forEach(boton => boton.addEventListener('click', () => {
-          filtro = boton.dataset.filtro;
-          botones.forEach(b => b.setAttribute('aria-pressed', String(b === boton)));
-          actualizarRepositorios();
-        }));
-        busqueda.addEventListener('input', actualizarRepositorios);
-        actualizarRepositorios();
-
-        const progreso = document.querySelector('.progreso');
-        const subir = document.getElementById('subir');
-        let pendiente = false;
-        function actualizarScroll() {
-          const total = document.documentElement.scrollHeight - innerHeight;
-          progreso.style.transform = 'scaleX(' + (total > 0 ? Math.min(1, scrollY / total) : 0) + ')';
-          subir.hidden = scrollY < 600;
-          pendiente = false;
-        }
-        addEventListener('scroll', () => {
-          if (!pendiente) { requestAnimationFrame(actualizarScroll); pendiente = true; }
-        }, {passive:true});
-        addEventListener('resize', actualizarScroll);
-        actualizarScroll();
-        subir.addEventListener('click', () => scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
-
-        if ('IntersectionObserver' in window) {
-          const enlaces = [...document.querySelectorAll('nav a[href^="#"]')];
-          const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-          const navObservador = new IntersectionObserver(entradas => entradas.forEach(entrada => {
-            if (entrada.isIntersecting) {
-              enlaces.forEach(a => a.removeAttribute('aria-current'));
-              const enlace = enlaces.find(a => a.getAttribute('href') === '#' + entrada.target.id);
-              if (enlace) enlace.setAttribute('aria-current','location');
-            }
-          }), {rootMargin:'-25% 0px -65% 0px'});
-          secciones.forEach(s => navObservador.observe(s));
-        }
-      })();
-    </script>
-  </body>
-</html>
-
-
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Diego Alfonso Rodríguez Aguilera, estudiante de Desarrollo de Aplicaciones Web. Desarrollo web, datos y trabajo en equipo.">
+    <meta name="theme-color" content="#ffffff">
+    
+    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.35%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffca80%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23ff681b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c83400%22%2F%3E%3C%2FlinearGradient%3E%3Cpath%20id%3D%22b%22%20d%3D%22M2%2032Q0%2035%204%2038L29%2051Q32%2053%2035%2051L60%2038Q64%2035%2062%2032L32%2046Z%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23b%22%20y%3D%2212%22%20fill%3D%22%23e84600%22%2F%3E%3Cuse%20href%3D%22%23b%22%20y%3D%222%22%20fill%3D%22%23ff913d%22%2F%3E%3Cpath%20fill%3D%22url(%23a)%22%20d%3D%22M2%2020Q0%2016%205%2014L29%202Q32%200%2035%202L59%2014Q63%2016%2062%2020V24Q62%2026%2059%2028L35%2041Q32%2043%2029%2041L5%2028Q2%2026%202%2024Z%22%2F%3E%3Cpath%20fill%3D%22white%22%20transform%3D%22translate(12%203)%20scale(1.21%201.04)%22%20d%3D%22M3%208h14v3L9%2021h8v4H3v-3l8-10H3zm15%204h4v1.5C25%2010%2030%2012%2030%2017v8h-4v-7q0-3-2-3t-2%203v7h-4z%22%2F%3E%3C%2Fsvg%3E">
+    <title>Diego Rodríguez Aguilera · Desarrollo web</title>
+    <style>
+:root{
+  color-scheme:light;
+  --fondo:#ffffff;--panel:#ffffff;--texto:#080808;--secundario:#494949;
+  --acento:#b53b00;--acento-hover:#962f00;--borde:#dedede;--suave:#f5f5f5;
+  --sombra:0 18px 45px rgba(49,58,58,.10)
+}
+html[data-tema="oscuro"]{
+  color-scheme:dark;--fondo:#080808;--panel:#161616;--texto:#ffffff;--secundario:#cccccc;
+  --acento:#ff873c;--acento-hover:#ffa360;--borde:#383838;--suave:#191919;
+  --sombra:0 20px 50px rgba(0,0,0,.18)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Segoe UI",sans-serif;line-height:1.55;transition:background .25s,color .25s}
+a{color:inherit}button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:4px}
+.contenedor{width:min(1360px,calc(100% - 64px));margin-inline:auto}
+.solo-lectores{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.progreso{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:30;background:var(--acento);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.cabecera{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--borde);transition:background .25s}
+.cabecera .contenedor{position:relative;min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.marca{display:inline-flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.marca img{width:43px;height:43px;object-fit:cover;border-radius:4px;border:1px solid var(--borde);transition:transform .35s}
+.marca:hover img{transform:rotate(-8deg)}
+.marca span{color:var(--acento)}
+.nav-area{display:flex;align-items:center;gap:22px}
+nav{display:flex;flex-wrap:nowrap;gap:8px 20px}
+nav a{font-size:.92rem;text-decoration:none;color:var(--secundario);transition:color .2s}
+nav a:hover,nav a[aria-current="location"],.enlace:hover{color:var(--acento)}
+.tema-boton{border:1px solid var(--borde);border-radius:100px;background:var(--panel);color:var(--texto);padding:7px 12px;cursor:pointer;white-space:nowrap;transition:border-color .2s,transform .2s}
+@media(hover:hover) and (pointer:fine){.tema-boton:hover{border-color:var(--acento);transform:translateY(-2px)}}
+.menu-boton{display:none;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--borde);border-radius:4px;background:var(--panel);color:var(--texto);font-weight:700;cursor:pointer}
+.menu-boton:hover,.menu-boton[aria-expanded="true"]{border-color:var(--acento);color:var(--acento)}
+.menu-icono{width:20px;display:grid;gap:4px}
+.menu-icono i{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.menu-boton[aria-expanded="true"] .menu-icono i:first-child{transform:translateY(6px) rotate(45deg)}
+.menu-boton[aria-expanded="true"] .menu-icono i:nth-child(2){opacity:0}
+.menu-boton[aria-expanded="true"] .menu-icono i:last-child{transform:translateY(-6px) rotate(-45deg)}
+.hero{padding:clamp(72px,8vw,118px) 0 70px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);align-items:center;gap:clamp(28px,5vw,86px)}
+.hero-copy{min-width:0}
+.etiqueta,.kicker,.numero,.placa-codigo,.trabajo-tipo,.repo-kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.etiqueta{display:flex;align-items:center;gap:13px;color:var(--acento)}
+.etiqueta::before{content:"";width:31px;height:2px;background:currentColor}
+h1,h2,h3,p{margin-top:0}
+h1{max-width:950px;margin:27px 0 24px;font-size:clamp(3.8rem,7.7vw,8.6rem);line-height:.95;letter-spacing:-.075em;font-weight:800}
+h1 span{display:inline-block;color:var(--acento);position:relative}
+h1 span::after{content:"";position:absolute;left:2px;right:3px;bottom:-.045em;height:.035em;background:currentColor;transform:scaleX(0);transform-origin:left;animation:trazo .8s .45s ease-out forwards}
+@keyframes trazo{to{transform:scaleX(1)}}
+.intro{max-width:630px;color:var(--secundario);font-size:clamp(1.09rem,1.5vw,1.28rem);line-height:1.65}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:31px}
+.hero .acciones{flex-wrap:nowrap;gap:8px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:10px 17px;border:1px solid var(--borde);border-radius:4px;background:transparent;color:var(--texto);font-size:.92rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .22s,color .22s,transform .22s,border-color .22s}
+@media(hover:hover) and (pointer:fine){.boton:hover{border-color:var(--acento);color:var(--acento);transform:translateY(-3px)}}
+.boton:not(.secundario){background:var(--acento);border-color:var(--acento);color:#fff}
+@media(hover:hover) and (pointer:fine){.boton:not(.secundario):hover{background:var(--acento-hover);border-color:var(--acento-hover);color:#fff}}
+html[data-tema="oscuro"] .boton:not(.secundario),html[data-tema="oscuro"] .filtro[aria-pressed="true"]{color:#080808}
+.hero .boton{padding-inline:11px;font-size:.88rem}
+.hero-visual{margin:0;padding:16px;background:#ffffff;border:1px solid #dedede;border-radius:8px;box-shadow:var(--sombra);transform:rotate(-2deg);transition:transform .4s ease,box-shadow .4s ease}
+@media(hover:hover) and (pointer:fine){.hero-visual:hover{transform:rotate(0) translateY(-7px);box-shadow:0 24px 55px rgba(49,58,58,.16)}}
+.placa-codigo{display:flex;justify-content:space-between;align-items:center;margin:0 6px 15px;color:#494949}
+.placa-codigo::after{content:"●";font-size:.6rem;color:#b53b00}
+.hero-visual img{display:block;width:100%;height:auto}
+.hero-visual figcaption{border-top:1px solid #dedede;padding-top:13px;margin:8px 6px 0;color:#494949;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
+.cinta{border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+.cinta .contenedor{min-height:64px;display:flex;align-items:center;gap:18px}
+.cinta strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);white-space:nowrap}
+.cinta span{font-size:.87rem;color:var(--secundario);letter-spacing:.06em}
+section.bloque{padding:clamp(80px,9vw,140px) 0;border-bottom:1px solid var(--borde)}
+.kicker{display:block;color:var(--acento);margin-bottom:20px}
+.dos-columnas{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.5fr);gap:clamp(32px,8vw,130px)}
+h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.03;letter-spacing:-.06em;margin-bottom:28px}
+.contenido{max-width:740px;color:var(--secundario);font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.7}
+.contenido p{margin-bottom:18px}.contenido p:last-child{margin-bottom:0}
+.lista{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 0;padding:0;list-style:none}
+.lista li{padding:6px 11px;border:1px solid var(--borde);border-radius:3px;color:var(--secundario);font-size:.83rem}
+.trabajos{border-top:1px solid var(--borde)}
+.trabajo{display:grid;grid-template-columns:65px minmax(0,1fr) 130px 36px;gap:20px;align-items:center;min-height:145px;padding:23px 10px 23px 0;border-bottom:1px solid var(--borde);text-decoration:none;transition:padding .25s,background .25s}
+@media(hover:hover) and (pointer:fine){.trabajo:hover{background:var(--suave)}}
+.trabajo .numero{align-self:start;padding-top:11px;color:var(--acento)}
+.trabajo h3{margin:0 0 7px;font-size:clamp(1.5rem,2.4vw,2.65rem);line-height:1.1;letter-spacing:-.045em}
+.trabajo p{margin:0;color:var(--secundario);font-size:.95rem}
+.trabajo-tipo{color:var(--secundario)}
+.trabajo-flecha{font-size:1.5rem;color:var(--acento);transition:transform .25s}
+.trabajo:hover .trabajo-flecha{transform:translate(5px,-5px)}
+.archivo{display:grid;grid-template-columns:minmax(150px,.65fr) minmax(0,1fr);align-items:center;gap:clamp(25px,6vw,90px);padding:clamp(26px,5vw,68px);background:var(--suave);border:1px solid var(--borde)}
+.archivo-marca{font-size:clamp(6rem,11vw,9rem);font-weight:800;line-height:.8;letter-spacing:-.085em;color:var(--acento);opacity:.85}
+.archivo h2{margin-bottom:20px}
+.archivo .contenido{font-size:1.05rem}
+.archivo a.enlace{color:var(--acento);font-weight:700;text-underline-offset:5px}
+.asignaturas-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,70px);border-top:1px solid var(--borde);padding-top:34px}
+.asignaturas-bloque h3,.formacion-bloque h3{margin:0 0 12px;font-size:1.28rem;letter-spacing:-.03em}
+.asignaturas-lista{list-style:none;padding:0;margin:0}
+.asignaturas-lista a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 0;border-bottom:1px solid var(--borde);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35;transition:padding .2s,color .2s}
+@media(hover:hover) and (pointer:fine){.asignaturas-lista a:hover{color:var(--acento)}}
+.asignaturas-lista a span:last-child{color:var(--acento);flex:none;font-weight:700}
+.formacion-bloque{grid-column:1/-1;border-top:1px solid var(--borde);padding-top:30px}
+.formacion-bloque p{color:var(--secundario);font-size:.95rem;max-width:780px}
+.formacion-bloque .asignaturas-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,70px)}
+.repo-nota{color:var(--secundario);max-width:760px}
+.repo-controles{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:32px 0 16px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtro{border:1px solid var(--borde);border-radius:100px;padding:8px 15px;background:transparent;color:var(--texto);cursor:pointer;transition:background .2s,color .2s}
+.filtro[aria-pressed="true"]{border-color:var(--acento);background:var(--acento);color:#fff}
+.buscar{min-width:min(100%,250px);padding:9px 14px;border:1px solid var(--borde);border-radius:3px;background:var(--panel);color:var(--texto)}
+.buscar::placeholder{color:var(--secundario)}
+.resultados{color:var(--secundario);font-size:.85rem;margin:10px 0 28px}
+.sin-resultados{padding:24px;border:1px dashed var(--borde);color:var(--secundario)}
+[hidden]{display:none!important}
+.repos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:35px;border-top:1px solid var(--borde)}
+.repo{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:155px;padding:24px 45px 24px 0;border-bottom:1px solid var(--borde);transition:background .25s,padding .25s}
+@media(hover:hover) and (pointer:fine){.repo:hover{background:var(--suave);padding-left:14px}}
+.repo::after{content:"↗";position:absolute;right:12px;top:28px;color:var(--acento);font-size:1.2rem;transition:transform .25s}
+.repo:hover::after{transform:translate(4px,-4px)}
+.repo h3{margin:0 0 7px;font-size:1.35rem;letter-spacing:-.03em;overflow-wrap:anywhere}
+.repo p{color:var(--secundario);font-size:.92rem;margin:0 0 13px}
+.repo-enlaces{display:flex;flex-wrap:wrap;gap:8px 18px}
+.repo-enlaces a{color:var(--acento);font-size:.89rem;font-weight:700;text-underline-offset:4px}
+.repo-subtitulo{margin:50px 0 12px;font-size:1.35rem}
+.contacto{background:var(--suave);border-bottom:0!important}
+.contacto h2{max-width:780px}.contacto p{max-width:620px;color:var(--secundario);font-size:1.12rem}
+.pie{border-top:1px solid var(--borde);padding:30px 0;color:var(--secundario);font-size:.88rem}
+.pie .contenedor{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.enlace{text-underline-offset:4px}
+.subir{position:fixed;right:22px;bottom:22px;z-index:19;width:48px;height:48px;border:1px solid var(--borde);border-radius:50%;background:var(--panel);color:var(--acento);font-size:1.3rem;cursor:pointer;box-shadow:var(--sombra);transition:transform .2s}
+@media(hover:hover) and (pointer:fine){.subir:hover{transform:translateY(-4px)}}
+.js .revelar{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.js .revelar.visible{opacity:1;transform:none}
+@media(hover:hover) and (pointer:fine){.js .trabajo.revelar.visible:hover{transform:translateX(0)}}
+.js .hero-visual.revelar.visible{transform:rotate(-2deg)}
+@media(hover:hover) and (pointer:fine){.js .hero-visual.revelar.visible:hover{transform:rotate(0) translateY(-7px)}}
+@media(max-width:1100px){.hero-grid{grid-template-columns:1fr}.hero-visual{width:min(100%,560px)}}
+@media(max-width:980px){
+  html{scroll-padding-top:82px}
+  .cabecera .contenedor{min-height:70px;gap:12px;flex-wrap:wrap}
+  .js .menu-boton{display:inline-flex}
+  .nav-area{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-bottom:14px}
+  .nav-area nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .nav-area nav a{display:block;padding:12px 8px;border-bottom:1px solid var(--borde);font-size:1rem}
+  .tema-boton{align-self:flex-start;border-radius:4px;min-height:42px}
+  .js .nav-area{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;width:auto;padding:10px 20px 20px;background:var(--panel);border:1px solid var(--borde);border-top:0;box-shadow:var(--sombra)}
+  .js .cabecera[data-menu-abierto] .nav-area{display:flex}
+  .js .nav-area nav{grid-template-columns:1fr}
+  .js .tema-boton{align-self:stretch}
+}
+@media(max-width:900px){.dos-columnas{grid-template-columns:1fr;gap:20px}}
+@media(max-width:760px){.contenedor{width:calc(100% - 32px)}.hero{padding:68px 0 60px}.hero .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero .boton{min-height:56px;padding:8px;white-space:normal;text-align:center;line-height:1.25}.cinta .contenedor{align-items:flex-start;flex-direction:column;justify-content:center;gap:3px;padding:13px 0}.trabajo{grid-template-columns:40px minmax(0,1fr) 25px;gap:12px;min-height:135px}.trabajo-tipo{display:none}.archivo{grid-template-columns:1fr}.archivo-marca{font-size:min(23vw,7rem)}.asignaturas-grid,.formacion-bloque .asignaturas-lista{grid-template-columns:1fr}.repos-grid{grid-template-columns:1fr}section.bloque{padding:75px 0}}
+@media(max-width:520px){.hero-visual{transform:none}.js .hero-visual.revelar.visible{transform:none}.hero-visual figcaption{font-size:.65rem}h1{font-size:clamp(3.5rem,15vw,5.7rem)}.marca{font-size:1rem}.marca img{width:40px;height:40px}.repo-controles{align-items:stretch}.buscar{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .revelar{opacity:1;transform:none}}
+
+/* Currículo */
+.cv-entrada{max-width:760px;color:var(--secundario);font-size:1.12rem;margin-bottom:34px}
+.cv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:start}
+.cv-col h3,.cv-cursos h3{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 15px}
+.cv-lista{border-top:1px solid var(--borde)}
+.cv-item{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--borde)}
+.cv-fecha{color:var(--acento);font-size:.87rem;font-weight:700}
+.cv-item h4{font-size:1.07rem;line-height:1.3;margin:0 0 4px;letter-spacing:-.02em}
+.cv-item p{margin:0;color:var(--secundario);font-size:.93rem}
+.cv-item small{display:block;color:var(--secundario);margin-top:5px;font-size:.84rem}
+.cv-cursos{margin-top:55px}
+.cv-cursos>p{color:var(--secundario);max-width:760px}
+.cv-desplegables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin:22px 0 24px}
+.cv-desplegables details{border:1px solid var(--borde);background:var(--panel);border-radius:4px;min-width:0}
+.cv-desplegables summary{cursor:pointer;list-style:none;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.cv-desplegables summary::-webkit-details-marker{display:none}
+.cv-desplegables summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--acento)}
+.cv-desplegables details[open] summary::after{content:"−"}
+.cv-desplegables summary span{color:var(--secundario);font-weight:400;font-size:.83rem;white-space:nowrap}
+.cv-desplegables ul{list-style:none;padding:0 20px 13px;margin:0}
+.cv-desplegables li{border-top:1px solid var(--borde);padding:11px 0}
+.cv-desplegables li strong{display:block;font-size:.94rem;line-height:1.35}
+.cv-desplegables li small{display:block;color:var(--secundario);font-size:.82rem;margin-top:3px}
+.cv-desplegables li a{color:var(--acento);text-underline-offset:3px}
+.cv-pie{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.cv-grid,.cv-desplegables{grid-template-columns:1fr}.cv-item{grid-template-columns:68px minmax(0,1fr);gap:12px}.cv-cursos{margin-top:40px}}
+    .art{background:radial-gradient(#dddddd 1px,transparent 1.2px) center/19px 19px;mask-image:radial-gradient(ellipse,#000 62%,transparent 75%);border:0;padding:0;width:110%;margin-left:-5%;cursor:pointer;touch-action:manipulation}.art svg{display:block;width:100%}.art:focus-visible{mask-image:none}
+a,.layer{transition:transform 160ms var(--ease-out),opacity 160ms ease}.layer{transition-duration:250ms}.art[aria-pressed=true] .top{transform:translateY(-30px)}.art[aria-pressed=true] .base{transform:translateY(30px)}
+@starting-style{.layer{opacity:0}}
+@media(prefers-reduced-motion:reduce){a:active:not(:focus-visible),.art[aria-pressed] .layer,.art[aria-pressed]:hover .layer{transform:none}.art[aria-pressed=true] .top{opacity:.55}}
+
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+.contenedor{width:min(86%,1160px)}
+.marca b{background:#b53b00;color:white;padding:2px 8px;border-radius:9px;letter-spacing:-2px;font-size:21px}
+.marca span{color:var(--texto);font-size:20px}
+nav a{font-weight:600;color:var(--texto)}
+.hero{padding:4vw 0}.hero-grid{grid-template-columns:52% 48%;gap:0}
+h1{font-size:clamp(72px,8.2vw,112px);font-weight:700;letter-spacing:-.065em;line-height:.98;margin:0}
+.intro{font-size:clamp(18px,1.52vw,22px);margin:26px 0 30px;max-width:39ch;line-height:1.55}
+.actions,.redes{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.actions a,.redes a{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;gap:9px;min-height:44px}
+.actions .primary{background:var(--acento);color:var(--fondo);padding:0 23px;border-radius:12px;min-height:52px;gap:16px}
+.redes{margin-top:12px;font-size:14px;color:var(--secundario);gap:18px}
+.boton,.menu-boton,.buscar{border-radius:11px}
+section.bloque{padding:clamp(52px,6vw,90px) 0}
+h2{font-size:clamp(36px,4vw,54px)}
+.kicker,.cinta strong,.trabajo-tipo{text-transform:none;letter-spacing:0;font-size:15px}
+.trabajo{grid-template-columns:1fr 32px;min-height:100px}
+.trabajo>div{display:grid;grid-template-columns:33% 1fr;align-items:center;gap:14px}
+.trabajo h3{font-size:26px;margin:0}.trabajo-tipo{display:none}
+.repo h3,.cv-item,.contacto p{overflow-wrap:anywhere}
+.repo-enlaces a{display:inline-flex;align-items:center;min-height:44px}
+.filtro{min-height:44px}
+html[data-tema=oscuro] .art{background:radial-gradient(#383838 1px,transparent 1.2px) center/19px 19px}
+@media(hover:hover) and (pointer:fine){.art[aria-pressed=false]:hover .top{transform:translateY(-10px)}.redes a:hover,.cv:hover,.trabajo:hover h3{color:var(--acento)}.primary:hover{opacity:.9}}
+@media(prefers-reduced-motion:no-preference){button:not(.art):active:not(:focus-visible),.actions a:active:not(:focus-visible){transform:scale(.97)}button:not(.art){transition:transform 160ms var(--ease-out)}}
+@media(prefers-reduced-motion:reduce){.art[aria-pressed]:hover .layer{transform:none!important}.art .layer{transition:opacity 160ms ease!important}}
+@media(max-width:1100px){.contenedor{width:93%}nav{gap:12px}}
+@media(max-width:780px){.contenedor{width:89%}.hero-grid{grid-template-columns:100%}.hero{padding:36px 0 18px}h1{font-size:16vw}.intro{margin:18px 0 22px}.art{max-width:420px;justify-self:center;margin:0}.actions{gap:14px;font-size:14px}.actions .primary{padding:0 14px;gap:6px}.redes{gap:4px 14px;font-size:13px}.trabajo>div{display:block}.trabajo h3{margin-bottom:10px}.trabajo{align-items:start}.repo{padding-right:25px}.repo::after{right:0}.repo-enlaces{gap:0 14px}.repo-enlaces a{font-size:14px}.filtro{padding:7px 10px;font-size:14px}.subir{bottom:10px;right:6px;width:42px;height:42px}}
+
+@media(hover:hover) and (pointer:fine){.filtro:hover{border-color:var(--acento)}}
+@media(max-width:780px){.archivo,.asignaturas-grid,.formacion-bloque .asignaturas-lista{grid-template-columns:minmax(0,1fr)}.archivo{padding:22px;border-radius:16px}.archivo-marca{font-size:min(23vw,7rem)}.archivo h2{font-size:clamp(29px,8vw,40px)}.buscar{width:100%}.repo-enlaces{padding-right:10px}}
+@media(min-width:781px){.archivo{border-radius:24px}}
+.art:focus-visible .layer{transition:none}
+.art:focus-visible{outline-offset:-5px}
+.art[aria-pressed=true]:focus-visible .top{transform:translateY(-30px)}
+@media(prefers-reduced-motion:reduce){.art[aria-pressed=true]:focus-visible .top{transform:none}}
+.actions .primary,.marca b{background:#ff681b;color:#080808}html[data-tema=oscuro] .actions .primary{background:#ff8138;color:#000}</style>
+  </head>
+  <body>
+    <div class="progreso" aria-hidden="true"></div>
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="#inicio" aria-label="Zinck Murcia, ir al inicio"><b>Zn</b><span>zinckmurcia</span></a>
+        <button class="menu-boton" type="button" id="menu-boton" aria-controls="navegacion-sitio" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="menu-icono" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-etiqueta">Menú</span></button>
+        <div class="nav-area" id="navegacion-sitio"><nav aria-label="Navegación principal">
+          <a href="#lo-que-hago">Proyectos</a><a href="#sobre-mi">Sobre mí</a>
+          <a href="#curriculo">Currículo</a>
+          
+          <a href="#apuntes">Apuntes</a>
+          <a href="#repositorios">Repositorios</a>
+          <a href="#contacto">Contacto</a>
+        </nav><button class="tema-boton" type="button" id="tema-boton" aria-label="Cambiar al tema oscuro">☾ Tema</button></div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <div class="hero">
+        <div class="contenedor hero-grid">
+          <div class="hero-copy">
+            <h1>Diego<br>Rodríguez</h1><p class="intro">Estudio segundo de DAW en Murcia. Desarrollo aplicaciones web y trabajo con datos en Python y SQL.</p><div class="actions"><a class="primary" href="#lo-que-hago">Ver proyectos <span>↓</span></a><a class="cv" href="https://zinckmurcia.github.io/Diego_Rodriguez_CV.pdf"><svg width="17" height="20" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1H11L16 6V20H2Z M11 1V6H16M5 11H13M5 15H11"/></svg>Ver CV (PDF)</a></div><div class="redes"><a href="#repositorios">Repositorios</a><a href="https://github.com/zinckmurcia">GitHub ↗</a><a href="https://www.linkedin.com/in/diegoarodriguezaguilera/">LinkedIn ↗</a><a href="#apuntes">Apuntes</a></div></div>
+<button class="art" aria-label="Separar capas de zinc" title="Pulsa para separar o juntar las capas" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='false')">
+<svg viewBox="0 0 560 500" aria-hidden="true">
+<defs>
+<linearGradient id="side"><stop stop-color="#ec4400"/><stop offset=".04" stop-color="#ffc276"/><stop offset=".11" stop-color="#ff7b16"/><stop offset=".46" stop-color="#c93200"/><stop offset=".5" stop-color="#ffab35"/><stop offset=".54" stop-color="#932300"/><stop offset=".94" stop-color="#f55300"/><stop offset="1" stop-color="#ffd996"/></linearGradient>
+<linearGradient id="face" x2=".8" y2="1"><stop stop-color="#ffd694"/><stop offset=".42" stop-color="#ff7919"/><stop offset=".8" stop-color="#f04300"/><stop offset="1" stop-color="#ff8a28"/></linearGradient>
+<path id="tile" d="M60 0 Q60 -8 75 -16L260 -112Q280 -122 300 -112L485 -16Q515 0 485 16L300 112Q280 122 260 112L75 16Q60 8 60 0Z"/>
+<g id="chip"><path fill="url(#side)" d="M60 0V26Q60 34 75 42L260 138Q280 148 300 138L485 42Q500 34 500 26V0Z"/><use href="#tile" fill="url(#face)" stroke="#fff1d6" stroke-width="2"/><use href="#tile" transform="translate(14 0) scale(.95)" fill="none" stroke="white" opacity=".48"/></g>
+<filter id="blur" x="-60%" width="220%" y="-100%" height="300%"><feGaussianBlur stdDeviation="17"/></filter></defs>
+<ellipse cx="282" cy="370" rx="158" ry="49" fill="#d64b00" opacity=".27" filter="url(#blur)"/>
+<g transform="translate(0 313)"><g class="layer base"><use href="#chip"/></g></g>
+<g transform="translate(0 238)"><g class="layer" opacity=".79"><use href="#chip"/><use href="#tile" fill="#ffa435" opacity=".55"/></g></g>
+<g transform="translate(0 163)"><g class="layer top"><use href="#chip"/><g transform="matrix(.92 .48 -.92 .48 280 0)" fill="white" font-family="Arial" font-weight="bold"><text x="-91" y="-62" font-size="26">30</text><text x="-80" y="41" letter-spacing="-10" font-size="130">Zn</text><text x="44" y="90" font-size="18">DAW</text></g></g></g>
+</svg></button>
+        </div>
+      </div>
+      <div class="cinta" aria-label="Tecnologías que estoy aprendiendo"><div class="contenedor"><strong>En mi mesa</strong><span>HTML · CSS · JavaScript · PHP · SQL · Python · Java&nbsp;·&nbsp;Git</span></div></div>
+
+      <section class="bloque" id="lo-que-hago" aria-labelledby="titulo-lo-que-hago">
+        <div class="contenedor">
+          
+          <h2 id="titulo-lo-que-hago">Proyectos</h2>
+          <div class="trabajos">
+            <a class="trabajo" href="https://github.com/zinckmurcia/apuntes-daw/tree/main/Formacion-complementaria/AC-2022-2209/proyecto-final">
+              <div><h3>Quirino Vallejera</h3><p>Proyecto final de formación: gestión de un taller ficticio con Python, Tkinter y SQLite.</p></div><span class="trabajo-tipo">Python · SQLite</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
+            </a>
+<a class="trabajo" href="https://github.com/zinckmurcia/apuntes-daw">
+              <div><h3>Apuntes DAW</h3><p>Ejercicios, resúmenes y materiales propios que he ido ordenando por asignatura.</p></div><span class="trabajo-tipo">Estudio · Código</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
+            </a>
+<a class="trabajo" href="https://zinckmurcia.github.io/">
+              <div><h3>Esta web</h3><p>Mi espacio para presentarme, reunir mis trabajos y poner en práctica diseño e interacción.</p></div><span class="trabajo-tipo">HTML · CSS · JS</span><span class="trabajo-flecha" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+<section class="bloque" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+        <div class="contenedor dos-columnas">
+          <div><span class="kicker">Sobre mí</span><h2 id="titulo-sobre-mi">Del trato con personas al código.</h2></div>
+          <div class="contenido">
+            <p>Estoy cursando Desarrollo de Aplicaciones Web en el IES José Planes. Antes estudié programación de sistemas, desarrollo web y sistemas microinformáticos.</p>
+            <p>Vengo de coordinar equipos y resolver problemas del día a día. Eso me ha enseñado a escuchar, organizar el trabajo y buscar soluciones prácticas. Ahora aplico esa experiencia a lo que hago en la web.</p>
+            <ul class="lista" aria-label="Áreas de trabajo"><li>Desarrollo web</li><li>Bases de datos</li><li>Python</li><li>Trabajo en equipo</li></ul>
+          </div>
+        </div>
+      </section>
+<section class="bloque" id="curriculo" aria-labelledby="titulo-curriculo">
+        <div class="contenedor">
+          <span class="kicker">Currículo</span>
+          <h2 id="titulo-curriculo">Lo que he estudiado.</h2>
+          <p class="cv-entrada">Ahora estoy centrado en el desarrollo web. Antes he pasado por programación, sistemas y muchos años de trabajo con personas. Aquí puedes recorrer mi formación y los cursos que he hecho.</p>
+          <div class="cv-grid">
+            <div class="cv-col">
+              <h3>Estudios y formación</h3>
+              <div class="cv-lista">
+                <article class="cv-item"><span class="cv-fecha">2025—27</span><div><h4>Desarrollo de Aplicaciones Web</h4><p>Grado Superior · IES José Planes, Murcia</p><small>En curso; segundo año.</small></div></article>
+                <article class="cv-item" id="formacion-web"><span class="cv-fecha">2024—25</span><div><h4>Desarrollo de Aplicaciones con Tecnologías Web</h4><p>IFCD0210 · Defoin · 590 horas</p><small>Programación en cliente y servidor, bases de datos e implantación.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2023—24</span><div><h4>Programación de Sistemas Informáticos</h4><p>IFCT0609 · Ares-Infer · 590 horas</p><small>Python, software y servicios informáticos.</small></div></article>
+                <article class="cv-item" id="formacion-micro"><span class="cv-fecha">2023</span><div><h4>Sistemas Microinformáticos</h4><p>IFCT0209 · Grupo Método · 600 horas</p><small>Instalación, configuración y mantenimiento de equipos y redes.</small></div></article>
+                <article class="cv-item" id="formacion-imagen"><span class="cv-fecha">2011</span><div><h4>Preparador de Imagen</h4><p>Formato Formación · 550 horas</p><small>Photoshop, Illustrator, InDesign y QuarkXPress.</small></div></article>
+              </div>
+            </div>
+            <div class="cv-col">
+              <h3>Experiencia</h3>
+              <div class="cv-lista">
+                <article class="cv-item"><span class="cv-fecha">2011—23</span><div><h4>Responsable de tienda</h4><p>Juguetería Poly</p><small>Coordinación de equipos, organización y atención al público.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2008—10</span><div><h4>Administración de personal</h4><p>Obras y Sistemas Risueño / Global Risueño</p><small>Gestión administrativa y recursos humanos.</small></div></article>
+                <article class="cv-item"><span class="cv-fecha">2004—08</span><div><h4>Gestión de cafetería</h4><p>El Bosque Animado</p><small>Organización del negocio y trato con clientes.</small></div></article>
+              </div>
+            </div>
+          </div>
+          <div class="cv-cursos">
+            <h3>Cursos y certificados</h3>
+            <p>He agrupado los cursos por temas para que encuentres rápido lo que te interese. Los que tienen una credencial pública enlazan directamente con ella; el resto se puede consultar en mi LinkedIn.</p>
+            <div class="cv-desplegables">
+              <details><summary>Desarrollo y tecnología <span>7 cursos</span></summary><ul>
+                <li><strong><a href="https://openwebinars.net/certificacion/qPPcXs4K" target="_blank" rel="noopener noreferrer">Administración de Base de Datos SQL ↗</a></strong><small>OpenWebinars · 2026 · Credencial</small></li>
+                <li><strong>Introducción a la inteligencia artificial (IFCT117)</strong><small>Defoin · 2025</small></li>
+                <li><strong><a href="https://skillshop.exceedlms.com/student/award/NQaG9XeUeR6j4bK4iCcdShC3" target="_blank" rel="noopener noreferrer">Introducción al desarrollo web: HTML y CSS (2/2) ↗</a></strong><small>Google · 2025 · Credencial</small></li>
+                <li><strong><a href="https://skillshop.exceedlms.com/student/award/6u53BjUb2S5a5Y6PyznZRGbp" target="_blank" rel="noopener noreferrer">Introducción al desarrollo web: HTML y CSS (1/2) ↗</a></strong><small>Google · 2024 · Credencial</small></li>
+                <li><strong><a href="https://www.coursera.org/account/accomplishments/records/4CE2KLBQ2SY9" target="_blank" rel="noopener noreferrer">Construye un sitio web con WordPress ↗</a></strong><small>Coursera Project Network · 2024 · Credencial</small></li>
+                <li><strong>Programación de dispositivos móviles (IFC083PO, 150 h)</strong><small>Grupo Método · 2019</small></li>
+                <li><strong>Cloud Computing (30 h)</strong><small>Grupo Método · 2015</small></li>
+              </ul></details>
+              <details><summary>Equipos y gestión <span>8 cursos</span></summary><ul>
+                <li><strong>Mando intermedio 4.0 (37 h)</strong><small>Grupo Método · 2022</small></li>
+                <li><strong>Prevención del acoso psicológico laboral (40 h)</strong><small>Grupo Método · 2022</small></li>
+                <li><strong>Atención al cliente y calidad del servicio (25 h)</strong><small>Grupo Método · 2022</small></li>
+                <li><strong>Dirección de equipos y coaching (25 h)</strong><small>Grupo Método · 2022</small></li>
+                <li><strong>Diseño, seguimiento y evaluación de proyectos (40 h)</strong><small>Grupo Método · 2020</small></li>
+                <li><strong>Dirección de personas y desarrollo de talento (40 h)</strong><small>Grupo Método · 2020</small></li>
+                <li><strong>Análisis de problemas y toma de decisiones (30 h)</strong><small>Grupo Método · 2020</small></li>
+                <li><strong>Dirección de equipos y coaching (ADG67PO, 25 h)</strong><small>Grupo Método · 2020</small></li>
+              </ul></details>
+              <details><summary>Comunicación y ventas <span>9 cursos</span></summary><ul>
+                <li><strong>Twitter para el negocio</strong><small>Defoin · 2025</small></li>
+                <li><strong>WhatsApp Business para mejorar la comunicación con los clientes</strong><small>Defoin · 2025</small></li>
+                <li><strong>TikTok para empresas</strong><small>Defoin · 2025</small></li>
+                <li><strong>Gestión de ventas, marketing directo y redes sociales (COMT040PO, 100 h)</strong><small>Grupo Método · 2021</small></li>
+                <li><strong>Marketing de destinos turísticos en internet (50 h)</strong><small>Grupo Método · 2019</small></li>
+                <li><strong>Comercio electrónico (30 h)</strong><small>Grupo Método · 2016</small></li>
+                <li><strong>Personal shopper (20 h)</strong><small>Grupo Método · 2016</small></li>
+                <li><strong>Programa avanzado de marketing y ventas (210 h)</strong><small>Grupo Método · 2014</small></li>
+                <li><strong>Técnicas de ventas (120 h)</strong><small>Grupo Método · 2014</small></li>
+              </ul></details>
+              <details><summary>Herramientas de oficina <span>1 curso</span></summary><ul>
+                <li><strong>Ofimática: aplicaciones informáticas de gestión (ADGG057PO, 50 h)</strong><small>Grupo Método · 2020</small></li>
+              </ul></details>
+            </div>
+            <div class="cv-pie">
+              <a class="boton" href="https://zinckmurcia.github.io/Diego_Rodriguez_CV.pdf">Ver currículo en PDF</a>
+              <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/details/certifications/">Ver todos los cursos en LinkedIn ↗</a>
+              <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/details/education/">Ver estudios en LinkedIn ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+<section class="bloque" id="apuntes" aria-labelledby="titulo-apuntes">
+        <div class="contenedor archivo">
+          <div class="archivo-marca" aria-hidden="true">DAW</div>
+          <div><span class="kicker">Apuntes DAW</span><h2 id="titulo-apuntes">Aprender y compartir.</h2>
+            <div class="contenido"><p>He ordenado mis apuntes y ejercicios de primero y segundo de DAW por asignatura. Hay código, entregas, resúmenes para examen y guías que he preparado para estudiar.</p>
+            <p>Los materiales de clase que no puedo redistribuir aparecen señalados en el inventario del repositorio.</p>
+            <p><a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw">Ver todo el repositorio ↗</a> · <a class="enlace" href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip">Descargar ZIP ↗</a></p></div>
+          </div>
+          <div class="asignaturas-grid">
+            <div class="asignaturas-bloque"><h3>Primero de DAW</h3><ul class="asignaturas-lista">
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Bases-de-Datos">Bases de Datos <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Digitalizacion">Digitalización <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Entornos-de-Desarrollo">Entornos de Desarrollo <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/IPE-I">IPE I <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Ingles">Inglés <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Lenguajes-de-Marcas">Lenguajes de Marcas <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Programacion">Programación <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/1-DAW/Sistemas-Informaticos">Sistemas Informáticos <span aria-hidden="true">↗</span></a></li>
+            </ul></div>
+            <div class="asignaturas-bloque"><h3>Segundo de DAW</h3><ul class="asignaturas-lista">
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Desarrollo-Web-Cliente">Desarrollo Web en Entorno Cliente <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Desarrollo-Web-Servidor">Desarrollo Web en Entorno Servidor <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Despliegue-de-Aplicaciones-Web">Despliegue de Aplicaciones Web <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Diseno-Interfaces-Web">Diseño de Interfaces Web <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Fundamentos-IA">Fundamentos de IA <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/IPE-II">IPE II <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Proyecto-Intermodular">Proyecto Intermodular <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/2-DAW/Sostenibilidad">Sostenibilidad <span aria-hidden="true">↗</span></a></li>
+            </ul></div>
+          </div>
+          <div class="formacion-bloque"><h3>Otras formaciones</h3>
+            <p>También he estudiado fuera del ciclo. La formación de Python tiene ejercicios y proyecto final en GitHub; los demás enlaces llevan a la ficha de cada estudio en mi currículo.</p>
+            <ul class="asignaturas-lista">
+              <li><a href="https://github.com/zinckmurcia/apuntes-daw/tree/main/Formacion-complementaria/AC-2022-2209">Programación de Sistemas Informáticos · materiales <span aria-hidden="true">↗</span></a></li>
+              <li><a href="#formacion-web">Desarrollo con Tecnologías Web · ficha <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#formacion-micro">Sistemas Microinformáticos · ficha <span aria-hidden="true">↓</span></a></li>
+              <li><a href="#formacion-imagen">Preparador de Imagen · ficha <span aria-hidden="true">↓</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+<section class="bloque" id="repositorios" aria-labelledby="titulo-repositorios">
+        <div class="contenedor">
+          <h2 id="titulo-repositorios">Repositorios</h2>
+          <p class="repo-nota">Puedes ver el contenido en GitHub o descargar una copia en ZIP. Los apuntes incluyen archivos para estudiar; algunos repositorios son ejercicios y pruebas.</p>
+          <div class="repo-controles" id="repo-controles"><div class="filtros" role="group" aria-label="Filtrar repositorios"><button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" class="filtro" data-filtro="propios" aria-pressed="false">Mis repositorios</button><button type="button" class="filtro" data-filtro="otros" aria-pressed="false">De otros autores</button></div><label class="solo-lectores" for="buscar-repos">Buscar repositorios</label><input id="buscar-repos" class="buscar" type="search" placeholder="Buscar repositorios…" autocomplete="off"></div><p class="resultados" id="resultado-repos" role="status" aria-live="polite"></p><p id="sin-resultados" class="sin-resultados" hidden>No hay repositorios que coincidan. Prueba otra búsqueda.</p>
+          <div class="repo-seccion" data-grupo="propios"><div class="repos-grid">
+            <article class="repo">
+              <h3>apuntes-daw</h3>
+              <p>Apuntes y ejercicios de DAW, organizados por asignatura.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/apuntes-daw">Ver repositorio</a><a href="https://github.com/zinckmurcia/apuntes-daw/archive/refs/heads/main.zip" aria-label="Descargar apuntes-daw en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>zinckmurcia.github.io</h3>
+              <p>El código de esta web y mi currículo en PDF.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/zinckmurcia.github.io">Ver repositorio</a><a href="https://github.com/zinckmurcia/zinckmurcia.github.io/archive/refs/heads/main.zip" aria-label="Descargar zinckmurcia.github.io en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>curriculum</h3>
+              <p>Archivos del repositorio de currículo.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/curriculum">Ver repositorio</a><a href="https://github.com/zinckmurcia/curriculum/archive/refs/heads/main.zip" aria-label="Descargar curriculum en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>django_primera</h3>
+              <p>Primeros ejercicios con Django.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/django_primera">Ver repositorio</a><a href="https://github.com/zinckmurcia/django_primera/archive/refs/heads/main.zip" aria-label="Descargar django_primera en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>GranjaDeAnimales</h3>
+              <p>Ejercicio de Entornos de Desarrollo con Java.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/GranjaDeAnimales">Ver repositorio</a><a href="https://github.com/zinckmurcia/GranjaDeAnimales/archive/refs/heads/master.zip" aria-label="Descargar GranjaDeAnimales en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>GranjaDeAnimales2</h3>
+              <p>Versión de la granja creada con NetBeans.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/GranjaDeAnimales2">Ver repositorio</a><a href="https://github.com/zinckmurcia/GranjaDeAnimales2/archive/refs/heads/master.zip" aria-label="Descargar GranjaDeAnimales2 en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>zinckmurcia</h3>
+              <p>Archivos del perfil de GitHub.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/zinckmurcia">Ver repositorio</a><a href="https://github.com/zinckmurcia/zinckmurcia/archive/refs/heads/main.zip" aria-label="Descargar zinckmurcia en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>mirepositorio</h3>
+              <p>Repositorio de pruebas.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/mirepositorio">Ver repositorio</a><a href="https://github.com/zinckmurcia/mirepositorio/archive/refs/heads/main.zip" aria-label="Descargar mirepositorio en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>tienda</h3>
+              <p>Pruebas del proyecto Tienda.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/tienda">Ver repositorio</a><a href="https://github.com/zinckmurcia/tienda/archive/refs/heads/main.zip" aria-label="Descargar tienda en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>IA aplicada al marketing digital</h3>
+              <p>Actividades y temas sobre marketing digital, comercio online y usos de la inteligencia artificial.</p>
+              <div class="repo-enlaces">
+              <a href="https://github.com/zinckmurcia/ia-marketing-digital">Ver repositorio</a>
+              <a href="https://github.com/zinckmurcia/ia-marketing-digital/archive/refs/heads/main.zip" aria-label="Descargar actividades de IA y marketing en ZIP">Descargar ZIP</a>
+              </div>
+            </article>
+          </div>
+          </div><div class="repo-seccion" data-grupo="otros"><h3 class="repo-subtitulo">Proyectos de otros autores que tengo en mi GitHub</h3>
+          <p class="repo-nota">Estos dos repositorios son copias (forks) para aprender. El trabajo original pertenece a sus autores.</p>
+          <div class="repos-grid">
+            <article class="repo">
+              <h3>30-Days-Of-Python</h3>
+              <p>Copia de un proyecto de aprendizaje de Python de otro autor.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/30-Days-Of-Python">Ver repositorio</a><a href="https://github.com/zinckmurcia/30-Days-Of-Python/archive/refs/heads/master.zip" aria-label="Descargar 30-Days-Of-Python en ZIP">Descargar ZIP</a></div>
+            </article>
+            <article class="repo">
+              <h3>gymfitness</h3>
+              <p>Copia de un tema de WordPress de otro autor.</p>
+              <div class="repo-enlaces"><a href="https://github.com/zinckmurcia/gymfitness">Ver repositorio</a><a href="https://github.com/zinckmurcia/gymfitness/archive/refs/heads/master.zip" aria-label="Descargar gymfitness en ZIP">Descargar ZIP</a></div>
+            </article>
+            
+          </div>
+          </div><div id="repos-vacios"><h3 class="repo-subtitulo">Repositorios vacíos</h3>
+          <p class="repo-nota">Todavía no tienen archivos para descargar: <a class="enlace" href="https://github.com/zinckmurcia/proyecto101">proyecto101</a> y <a class="enlace" href="https://github.com/zinckmurcia/curso_web">curso_web</a>.</p></div>
+        </div>
+      </section>
+<section class="bloque contacto" id="contacto" aria-labelledby="titulo-contacto">
+        <div class="contenedor">
+          <h2 id="titulo-contacto">¿Hablamos?</h2>
+          <p>Si quieres hablar conmigo sobre mi perfil o mi formación, puedes escribirme a <a class="enlace" href="mailto:zinckmurcia@hotmail.com">zinckmurcia@hotmail.com</a>. También estoy en LinkedIn y puedes ver mis repositorios de GitHub.</p>
+          <div class="acciones">
+            <a class="boton" href="mailto:zinckmurcia@hotmail.com">Enviar correo</a>
+            <a class="boton secundario" href="https://www.linkedin.com/in/diegoarodriguezaguilera/">Contactar por LinkedIn</a>
+            <a class="boton secundario" href="https://github.com/zinckmurcia?tab=repositories">Ver repositorios</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="subir" type="button" id="subir" aria-label="Volver arriba" hidden>↑</button>
+    <footer class="pie">
+      <div class="contenedor">
+        <span>Diego Alfonso Rodríguez Aguilera · Murcia</span>
+        <a class="enlace" href="#inicio">Volver arriba ↑</a>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        document.documentElement.classList.add('js');
+        const root = document.documentElement;
+        const temaBoton = document.getElementById('tema-boton');
+        try { if (localStorage.getItem('zinck-tema') === 'oscuro') root.dataset.tema = 'oscuro'; } catch (_) {}
+        function actualizarBotonTema() {
+          const oscuro = root.dataset.tema === 'oscuro';
+          document.querySelector('meta[name=theme-color]').content = oscuro ? '#080808' : '#ffffff';
+          temaBoton.textContent = oscuro ? '☀ Tema' : '☾ Tema';
+          temaBoton.setAttribute('aria-label', oscuro ? 'Cambiar al tema claro' : 'Cambiar al tema oscuro');
+        }
+        actualizarBotonTema();
+        temaBoton.addEventListener('click', () => {
+          root.dataset.tema = root.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+          try { localStorage.setItem('zinck-tema', root.dataset.tema); } catch (_) {}
+          actualizarBotonTema();
+        });
+
+        const cabecera = document.querySelector('.cabecera');
+        const menuBoton = document.getElementById('menu-boton');
+        const menuEtiqueta = menuBoton.querySelector('.menu-etiqueta');
+        const navArea = document.getElementById('navegacion-sitio');
+        const menuCompacto = matchMedia('(max-width:980px)');
+        function cerrarMenu(devolverFoco = false) {
+          cabecera.removeAttribute('data-menu-abierto');
+          menuBoton.setAttribute('aria-expanded', 'false');
+          menuBoton.setAttribute('aria-label', 'Abrir menú de navegación');
+          menuEtiqueta.textContent = 'Menú';
+          if (devolverFoco) menuBoton.focus();
+        }
+        menuBoton.addEventListener('click', () => {
+          if (menuBoton.getAttribute('aria-expanded') === 'true') {
+            cerrarMenu();
+          } else {
+            cabecera.setAttribute('data-menu-abierto', '');
+            menuBoton.setAttribute('aria-expanded', 'true');
+            menuBoton.setAttribute('aria-label', 'Cerrar menú de navegación');
+            menuEtiqueta.textContent = 'Cerrar';
+          }
+        });
+        navArea.querySelectorAll('nav a').forEach(enlace => enlace.addEventListener('click', () => cerrarMenu()));
+        document.addEventListener('keydown', evento => {
+          if (evento.key === 'Escape' && menuBoton.getAttribute('aria-expanded') === 'true') cerrarMenu(true);
+        });
+        document.addEventListener('click', evento => {
+          if (!cabecera.contains(evento.target) && menuBoton.getAttribute('aria-expanded') === 'true') cerrarMenu();
+        });
+        menuCompacto.addEventListener('change', () => cerrarMenu());
+
+        const grupos = [...document.querySelectorAll('.repo-seccion')];
+        const botones = [...document.querySelectorAll('.filtro')];
+        const busqueda = document.getElementById('buscar-repos');
+        const estado = document.getElementById('resultado-repos');
+        const vacio = document.getElementById('sin-resultados');
+        const vacios = document.getElementById('repos-vacios');
+        let filtro = 'todos';
+        function actualizarRepositorios() {
+          const termino = busqueda.value.trim().toLocaleLowerCase('es');
+          let visibles = 0;
+          for (const grupo of grupos) {
+            let visiblesGrupo = 0;
+            for (const tarjeta of grupo.querySelectorAll('.repo')) {
+              const coincide = (filtro === 'todos' || filtro === grupo.dataset.grupo) &&
+                tarjeta.textContent.toLocaleLowerCase('es').includes(termino);
+              tarjeta.hidden = !coincide;
+              if (coincide) { visibles++; visiblesGrupo++; }
+            }
+            grupo.hidden = visiblesGrupo === 0;
+          }
+          vacio.hidden = visibles !== 0;
+          vacios.hidden = filtro === 'otros' || termino.length > 0;
+          estado.textContent = visibles + (visibles === 1 ? ' repositorio encontrado' : ' repositorios encontrados');
+        }
+        botones.forEach(boton => boton.addEventListener('click', () => {
+          filtro = boton.dataset.filtro;
+          botones.forEach(b => b.setAttribute('aria-pressed', String(b === boton)));
+          actualizarRepositorios();
+        }));
+        busqueda.addEventListener('input', actualizarRepositorios);
+        actualizarRepositorios();
+
+        const progreso = document.querySelector('.progreso');
+        const subir = document.getElementById('subir');
+        let pendiente = false;
+        function actualizarScroll() {
+          const total = document.documentElement.scrollHeight - innerHeight;
+          progreso.style.transform = 'scaleX(' + (total > 0 ? Math.min(1, scrollY / total) : 0) + ')';
+          subir.hidden = scrollY < 600;
+          pendiente = false;
+        }
+        addEventListener('scroll', () => {
+          if (!pendiente) { requestAnimationFrame(actualizarScroll); pendiente = true; }
+        }, {passive:true});
+        addEventListener('resize', actualizarScroll);
+        actualizarScroll();
+        subir.addEventListener('click', () => scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+
+        if ('IntersectionObserver' in window) {
+          const enlaces = [...document.querySelectorAll('nav a[href^="#"]')];
+          const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+          const navObservador = new IntersectionObserver(entradas => entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+              enlaces.forEach(a => a.removeAttribute('aria-current'));
+              const enlace = enlaces.find(a => a.getAttribute('href') === '#' + entrada.target.id);
+              if (enlace) enlace.setAttribute('aria-current','location');
+            }
+          }), {rootMargin:'-25% 0px -65% 0px'});
+          secciones.forEach(s => navObservador.observe(s));
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+
