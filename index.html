@@ -241,7 +241,7 @@ h1{font-size:clamp(72px,8.6vw,120px);font-weight:700;letter-spacing:-.067em;line
 .cinta{background:var(--lava);border:none}
 .cinta .contenedor{display:grid;grid-template-columns:repeat(8,auto);justify-content:space-between;align-items:center;gap:0;min-height:74px}
 .cinta span{color:#090909;font-size:clamp(17px,1.7vw,25px);font-weight:750;letter-spacing:-.05em;display:flex;align-items:center}
-.cinta span+span:before{content:'✳';margin-right:clamp(8px,2.7vw,40px);font-size:.82em}
+.cinta span+span:before{content:'';width:.38em;height:.38em;background:currentColor;transform:rotate(45deg);margin-right:clamp(8px,2.7vw,40px)}
 h2{font-size:clamp(42px,5.6vw,84px);font-weight:750;letter-spacing:-.075em;line-height:1}
 #lo-que-hago{background:var(--carbon);color:white;border:none}
 .trabajos{display:grid;grid-template-columns:1.13fr 1fr;gap:22px;border:none}
@@ -294,8 +294,8 @@ html[data-tema=oscuro] #apuntes{background:#141414;--texto:white;color:white;--s
 #contacto a.enlace{color:#ffa66e}
 #contacto .boton{color:white;border-color:#777}
 #contacto .boton:first-child{background:var(--lava);color:#111;border-color:transparent}
-#contacto:after{content:'✳';font:650 min(44vw,680px)/1 Arial;position:absolute;right:-5%;top:50%;transform:translateY(-50%);color:var(--lava);z-index:-1}
-@media(min-width:781px) and (max-width:1000px){.trabajo:not(:first-child){grid-template-columns:30% 1fr}.trabajo>div{padding:20px}.trabajo:first-child figure svg{width:130%}#contacto:after{opacity:.16}}
+
+@media(min-width:781px) and (max-width:1000px){.trabajo:not(:first-child){grid-template-columns:30% 1fr}.trabajo>div{padding:20px}.trabajo:first-child figure svg{width:130%}}
 @media(max-width:780px){
 .hero{padding:36px 0 22px}.hero-grid,#sobre-mi .dos-columnas,.trabajos{grid-template-columns:100%}
 h1{font-size:min(17vw,98px)}.escena{width:min(97%,410px);margin:18px auto 0}
@@ -305,7 +305,7 @@ h1{font-size:min(17vw,98px)}.escena{width:min(97%,410px);margin:18px auto 0}
 #sobre-mi{padding-block:58px}.archivo{gap:48px}.archivo-marca{width:min(64%,250px);margin-top:24px}.archivo-marca b{font-size:min(15vw,60px)}
 .asignaturas-grid{gap:42px}.asignaturas-bloque{padding:18px}
 .repo{padding:22px 0 16px 28px}.repo:after{top:17px;font-size:21px}.repo-controles{padding:12px}
-#contacto:after{opacity:.15;font-size:95vw}
+
 }
 @keyframes linea{from{transform:scaleY(.02)}}
 @keyframes montaje{from{transform:translateY(26px) rotate(-8deg);opacity:.25}}
@@ -328,8 +328,30 @@ h1{font-size:min(17vw,98px)}.escena{width:min(97%,410px);margin:18px auto 0}
 }
 @media(prefers-reduced-motion:reduce){.spin,.paper,.slash{transition:none}}
 
-@media (max-width:1100px){#contacto:after{opacity:.13}}
+
 @media(prefers-reduced-motion:no-preference){.art[aria-pressed=true]:focus-visible .top{transform:translateY(-56px)}}
+
+#contacto .contenedor{display:grid;grid-template-columns:58% 39%;align-items:center;gap:3%}
+.firma{width:100%;grid-column:2;grid-row:1}
+#contacto h2{font-size:min(8vw,110px)}
+#contacto .acciones{gap:10px}
+#contacto .boton{padding-inline:14px}
+@media(max-width:900px){
+#contacto .contenedor{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:32px}
+#contacto h2{font-size:clamp(44px,13vw,88px)}
+.firma{width:min(72%,300px);align-self:center}
+}
+@media(max-width:540px){#contacto .boton{width:100%}}
+@media(max-width:780px){
+.cinta span{position:relative}
+.cinta span:not(:nth-child(4n + 1)):before{content:'';display:block;position:absolute;left:-5px;width:4px;height:4px;margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+.desplegar .plano{animation:capasZn 500ms var(--ease-out) backwards}
+.desplegar .plano:nth-of-type(2){animation-delay:60ms}
+.desplegar .plano:nth-of-type(3){animation-delay:120ms}
+@keyframes capasZn{from{transform:translateY(38px);opacity:0}}
+}
 </style>
   </head>
   <body>
@@ -591,7 +613,12 @@ h1{font-size:min(17vw,98px)}.escena{width:min(97%,410px);margin:18px auto 0}
       </section>
 <section class="bloque contacto" id="contacto" aria-labelledby="titulo-contacto">
         <div class="contenedor">
-          <h2 id="titulo-contacto">¿Hablamos?</h2>
+          <svg class="firma" aria-hidden="true" viewBox="32 0 496 470">
+<defs><g id="trama" fill="#101010" stroke="#ff681b" stroke-width="2.5"><use href="#tile" y="24"/><use href="#tile" y="16"/><use href="#tile" y="8"/><use href="#tile" y="0"/></g></defs>
+<g class="plano"><use href="#trama" y="324"/></g>
+<g class="plano"><use href="#trama" y="230"/></g>
+<g class="plano"><use href="#trama" y="136"/><use href="#tile" y="136" fill="#ff681b"/>
+<text transform="matrix(.92 .48 -.92 .48 280 136)" text-anchor="middle" y="46" font-family="Arial" font-weight="bold" letter-spacing="-9" font-size="145" fill="#101010">Zn</text></g></svg><div class="mensaje"><h2 id="titulo-contacto">¿Hablamos?</h2>
           <p>Si quieres hablar conmigo sobre mi perfil o mi formación, puedes escribirme a <a class="enlace" href="mailto:zinckmurcia@hotmail.com">zinckmurcia@hotmail.com</a>. También estoy en LinkedIn y puedes ver mis repositorios de GitHub.</p>
           <div class="acciones">
             <a class="boton" href="mailto:zinckmurcia@hotmail.com">Enviar correo</a>
@@ -599,7 +626,7 @@ h1{font-size:min(17vw,98px)}.escena{width:min(97%,410px);margin:18px auto 0}
             <a class="boton secundario" href="https://github.com/zinckmurcia?tab=repositories">Ver repositorios</a>
           </div>
         </div>
-      </section>
+      </div></section>
     </main>
 
     <button class="subir" type="button" id="subir" aria-label="Volver arriba" hidden>↑</button>
@@ -727,11 +754,12 @@ const watch=new IntersectionObserver(entries=>{for(const e of entries)if(e.isInt
  watch.unobserve(e.target);
  if(motion.matches)continue;
  const el=e.target;
+ if(el.matches('.firma')){el.classList.add('desplegar');continue}
  const slide=el.matches('.archivo-marca')?['rotate(-15deg) translateY(10%)','rotate(-7deg)']:el.matches('.cv-lista')?['scaleY(.04)','scaleY(1)']:['translateY(12%) rotate(-5deg)','none'];
  if(el.matches('.cv-lista')){el.classList.add('trazar');continue}
  el.animate(slide.map(transform=>({transform})),{duration:500,easing:'cubic-bezier(.23,1,.32,1)'});
 }},{threshold:.16});
-document.querySelectorAll('.trabajo figure svg,.archivo-marca,.cv-lista').forEach(el=>watch.observe(el));
+document.querySelectorAll('.trabajo figure svg,.archivo-marca,.cv-lista,.firma').forEach(el=>watch.observe(el));
 </script></body>
 </html>
 
